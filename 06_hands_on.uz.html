@@ -423,6 +423,7 @@ ol.missions li .ok{margin-top:4px;color:var(--gfp);font-size:15px}
 </style>
 <!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
 
+
 <link rel="alternate" hreflang="ko" href="06_hands_on.html"><link rel="alternate" hreflang="en" href="06_hands_on.en.html"><link rel="alternate" hreflang="zh-CN" href="06_hands_on.zh.html"><link rel="alternate" hreflang="ja" href="06_hands_on.ja.html"><link rel="alternate" hreflang="uz" href="06_hands_on.uz.html"><link rel="alternate" hreflang="ru" href="06_hands_on.ru.html"><link rel="alternate" hreflang="vi" href="06_hands_on.vi.html"><link rel="alternate" hreflang="x-default" href="06_hands_on.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
 <style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
 <body>
@@ -488,7 +489,7 @@ ol.missions li .ok{margin-top:4px;color:var(--gfp);font-size:15px}
     <ol>
       <li><b>Nima:</b> 1–5 boblardagi asosiy to'rt qarorni (nechta raqam saqlash, nimani e'tiborsiz qoldirish, nimadan himoyalanish, qanchaga kamaytirish) boshqaruv paneli orqali o'zingiz qabul qilasiz va natijani hisobotda ko'rasiz.</li>
       <li><b>Nega muhim:</b> o'qib bosh irg'ash bilan o'zingiz tanlab ko'rish o'rtasida farq bor. Tuzoq topshiriqda "ishonarli tanlov" nega xato ekanini his qilasiz.</li>
-      <li><b>Ishda:</b> AI joriy etish yig'ilishida "rasm o'lchami? joy o'zgarsa? hujum bo'lsa? qurilmaga sig'adimi?" degan to'rt savolni ketma-ket bera olasiz.</li>
+      <li><b>Ishda:</b> AI joriy etish yigʻilishida "rasm oʻlchami qanday? Joy oʻzgarsa-chi? Hujum boʻlsa-chi? Qurilmaga sigʻadimi?" degan toʻrt savolni ketma-ket bera olasiz.</li>
     </ol>
     <span class="free">Kod yoki formulani bilmasangiz ham bo'ladi. Formulani yordamchi so'rab beradi.</span> <span class="free">Oldingi bobni o'qimagan bo'lsangiz ham har sahnada "30 soniyali takrorlash" bor.</span>
     <details class="abbr"><summary>Bu sahifadagi ingliz qisqartmalari izohi</summary>
@@ -1339,7 +1340,7 @@ MIS.desk=[
     L.push(['asst','report',TYPEN[SA.type]+' raqam '+num(n)+'ta, byudjetning '+fmt(n/SA.B*100,1)+'%. 32 bit bilan yozsak taxminan '+fmt(n*4/1024,0)+'KB.']);
     if(SA.type==='video')L.push(['fly','point','Bitta foto bo‘yicha o‘ylamang. Sekundiga '+SA.video.fps+'rasm × '+SA.video.dur+'soniya = '+(SA.video.fps*SA.video.dur)+'rasmni koʻpaytiring.']);
     else if(SA.type==='photo'&&SA.B===200000)L.push(['fly','magnify','Byudjet ikki barobar bo‘lsa, yuza ikki barobar. Tomon ham ikki barobarmi? 182 × 2 = 364 ni qo‘yib ko‘ring.']);
-    else L.push(['fly','magnify','한 변을 1만 늘려도 숫자는 줄 하나만큼이 아니라 테두리 전체만큼 늘어. 제곱이니까.']);
+    else L.push(['fly','magnify','Tomonlardan birini 10 000 taga oshirsak, son bitta chiziqqa emas, butun chegara bo‘ylab o‘sadi. Chunki bu kvadrat.']);
     L.push(['robo',SA.B===200000?'coin':'smile',SA.B===200000?'Byudjet ikki barobar — tomon ham ikki barobar! Hisoblashning hojati yo‘q.':'Rangli ham, qora-oq ham baribir foto. Raqamlar soni bir xil bo‘lsa kerak?']);
     setLive('liveA',L);
     ins($('#iA'),[[over?'r':'g',over?'<b>Byudjet oshdi</b> — '+num(n-SA.B)+'ta kamaytirish kerak. Bu shartda byudjet ichidagi eng katta qiymat '+num(best)+'.':'<b>Byudjet ichida</b> — shu shartda byudjet ichidagi eng katta qiymat '+num(best)+'.'],

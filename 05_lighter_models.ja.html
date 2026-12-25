@@ -381,6 +381,7 @@ details.crowd summary{cursor:pointer;color:var(--info);font-weight:700;font-size
 <!-- /lab-kg:head -->
 <!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
 
+
 <link rel="alternate" hreflang="ko" href="05_lighter_models.html"><link rel="alternate" hreflang="en" href="05_lighter_models.en.html"><link rel="alternate" hreflang="zh-CN" href="05_lighter_models.zh.html"><link rel="alternate" hreflang="ja" href="05_lighter_models.ja.html"><link rel="alternate" hreflang="uz" href="05_lighter_models.uz.html"><link rel="alternate" hreflang="ru" href="05_lighter_models.ru.html"><link rel="alternate" hreflang="vi" href="05_lighter_models.vi.html"><link rel="alternate" hreflang="x-default" href="05_lighter_models.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
 <style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
 <body>
@@ -673,29 +674,29 @@ details.crowd summary{cursor:pointer;color:var(--info);font-weight:700;font-size
         <tr><td>消した割合 0.9</td><td>残りは10% → 10倍</td></tr>
         <tr><td>位置の記録</td><td>残った重みがどこにあるかを記録する分の量も別に必要</td></tr>
       </table>
-      <div class="try"><b>Try the numbers</b> — 195 weights, prune 90%<br>Remaining: 195 × 0.1 ≈ <b>20</b> → about 10× by count<br>If each surviving weight also stores an 8-bit position marker: (32 + 8) ÷ 32 = 1.25× → in practice about <b>8×</b></div>
-      <div class="say" data-who="asst" style="margin-top:8px"><img class="who" data-who="asst" data-mood="spark" alt="" aria-hidden="true"><div><b class="name">助手（ハル）</b><p>So it's not exactly 10×, since you also have to record "where it survived".</p></div></div>
+      <div class="try"><b>숫자로 한 번 해 보기</b> — 가중치 195개, 90% 지우기<br>남는 것 195 × 0.1 ≈ <b>20개</b> → 개수로는 약 10배<br>위치 표시에 가중치마다 8비트를 더 쓰면 (32 + 8) ÷ 32 = 1.25배 → 실제로는 <b>약 8배</b></div>
+      <div class="say" data-who="asst" style="margin-top:8px"><img class="who" data-who="asst" data-mood="spark" alt="" aria-hidden="true"><div><b class="name">助手（ハル）</b><p>"어디에 남았나"도 적어야 하니까 딱 10배는 아니구나.</p></div></div>
     </div>
   </div>
 
   <div class="pair">
-    <div class="an"><h4>日常でいえば</h4><p>Gardener's pruning. Trimming weak branches makes the tree smaller, but the nutrients flow to the remaining branches and it grows stronger.</p></div>
-    <div class="nn"><h4>AIでは</h4><p>A pruned model takes less storage, and on chips that can skip zeros, computation is faster too. Most people repeat "prune → retrain" several times.</p></div>
+    <div class="an"><h4>日常でいえば</h4><p>정원 가지치기. 약한 가지를 쳐내면 나무가 작아지지만, 남은 가지에 양분이 몰려 오히려 튼튼해집니다.</p></div>
+    <div class="nn"><h4>AIでは</h4><p>가지치기한 모델은 저장 공간이 줄고, 0을 건너뛸 수 있는 칩에서는 계산도 빨라집니다. 대부분 "지우기 → 다시 학습"을 여러 번 되풀이합니다.</p></div>
   </div>
 
   <div class="talkrow" aria-label="段階の会話">
-    <div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" alt="" aria-hidden="true"><div><b class="name">博士</b><p>Compare pruning 90% with retraining off and on.</p></div></div>
-    <div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="happy" alt="" aria-hidden="true"><div><b class="name">アバボット</b><p>Retrain? That's a waste of time. Once you've pruned, you're done.</p></div></div>
-    <div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="point" alt="" aria-hidden="true"><div><b class="name">ショウジョウバエ研究員</b><p>Look at the gap between the two lines. At 90% it's 26 percentage points.</p></div></div>
+    <div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" alt="" aria-hidden="true"><div><b class="name">博士</b><p>90%를 지우고 "다시 학습"을 끈 채로, 그리고 켠 채로 비교해 보세요.</p></div></div>
+    <div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="happy" alt="" aria-hidden="true"><div><b class="name">アバボット</b><p>다시 학습? 시간 낭비야. 지웠으면 끝이지.</p></div></div>
+    <div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="point" alt="" aria-hidden="true"><div><b class="name">ショウジョウバエ研究員</b><p>두 선의 차이를 봐. 90%에서 26%p야.</p></div></div>
   </div>
 
   <div class="panel" id="p3">
-    <p class="ptitle">Dashboard ③ Pruning — how much to remove, and whether to retrain</p>
+    <p class="ptitle">대시보드 ③ 가지치기 — 얼마나 지울까, 다시 학습할까</p>
     <div class="ctrl">
-      <div class="group"><span class="glabel">Fraction to remove</span><input type="range" id="p3s" min="0" max="98" step="1" value="90" aria-label="Fraction to remove"><span class="val" id="p3sv">90%</span></div>
-      <div class="group"><span class="glabel">After pruning</span><button class="bt" data-ft="0" aria-pressed="true">Use as-is</button><button class="bt" data-ft="1">Retrain surviving weights</button></div>
+      <div class="group"><span class="glabel">Fraction removed</span><input type="range" id="p3s" min="0" max="98" step="1" value="90" aria-label="Fraction removed"><span class="val" id="p3sv">90%</span></div>
+      <div class="group"><span class="glabel">After pruning</span><button class="bt" data-ft="0" aria-pressed="true">그대로 쓰기</button><button class="bt" data-ft="1">Retrain surviving weights</button></div>
     </div>
-    <div class="cwrap"><canvas id="c3" width="980" height="340" class="wide" aria-label="Three-stripe weight map (removed spots in white) and two accuracy-vs-removal lines"></canvas></div>
+    <div class="cwrap"><canvas id="c3" width="980" height="340" class="wide" aria-label="세 갈래 가중치 지도(지운 자리는 흰색)와 지운 비율별 정확도 선 두 개"></canvas></div>
     <div class="kpis">
       <div class="kpi i"><b id="k3a">-</b><span>Remaining weights / 195</span></div>
       <div class="kpi g"><b id="k3b">-</b><span>Current accuracy</span></div>
@@ -708,73 +709,73 @@ details.crowd summary{cursor:pointer;color:var(--info);font-weight:700;font-size
   <div class="explain">
     <h4>解説</h4>
     <ol>
-      <li>Without retraining, accuracy drops from 95.6% at 50% removed to 72.2% at 90%.</li>
-      <li>With retraining, it stays at 97.8% even when 90% is removed. The 20 remaining weights cluster where the horizontal, vertical, and diagonal lines pass.</li>
-      <li>Past 95%, accuracy falls even with retraining (88.9% at 95%). The remaining numbers can't capture all three shapes.</li>
+      <li>다시 학습하지 않으면 50%에서 95.6%, 90%에서 72.2%로 떨어집니다.</li>
+      <li>다시 학습하면 90%를 지워도 97.8% 그대로입니다. 남은 가중치 20개가 가로줄·세로줄·대각선이 지나가는 자리에 몰려 있습니다.</li>
+      <li>95%를 넘으면 다시 학습해도 떨어집니다(95%에서 88.9%). 남은 숫자로는 세 모양을 다 담을 수 없습니다.</li>
     </ol>
   </div>
-  <div class="lim"><b>Limit of this step</b> — we looked at quantization and pruning separately. What happens to the size when you combine them?</div>
-  <div class="interp"><b>Interpretation sentence</b> — when someone says "we pruned the model by 90%", also check whether it was retrained afterward and what accuracy it reached.</div>
+  <div class="lim"><b>이 단계의 한계</b> — 양자화와 가지치기를 따로 봤어요. 둘을 함께 쓰면 얼마나 줄어들까요?</div>
+  <div class="interp"><b>해석 문장</b> — "모델을 90% 줄였다"는 말에는 "줄인 뒤 다시 학습했는가, 그 뒤 정확도는 몇 %인가"를 함께 확인합니다.</div>
   <div class="quiz" data-quiz="q3"></div>
 </section>
 
 <aside class="checkpt" id="chk1" aria-label="インターンのシアの確認">
-  <div class="say" data-who="sia"><img class="who" data-who="sia" data-mood="guide" alt="" aria-hidden="true"><div><b class="name">インターンのシア · 確認しました</b><p><b>So far:</b> size is the number of weights × bits. Quantization barely lost accuracy down to 8 bits, and pruning survived removing 90% when retrained.</p><p><b>Next:</b> the three-stage compression that chains them together, and distillation, which passes a big model's knowledge to a small one.</p></div></div>
+  <div class="say" data-who="sia"><img class="who" data-who="sia" data-mood="guide" alt="" aria-hidden="true"><div><b class="name">インターンのシア · 確認しました</b><p><b>여기까지:</b> 크기는 가중치 수 × 비트입니다. 비트를 줄이는 양자화는 8비트까지 손실이 거의 없었고, 개수를 줄이는 가지치기는 다시 학습하면 90%를 지워도 버텼습니다.</p><p><b>다음:</b> 둘을 이어 붙인 압축 3단계, 그리고 큰 모델의 지식을 작은 모델로 옮기는 증류를 봅니다.</p></div></div>
 </aside>
 
 <!-- ===================== 단계 ④ ===================== -->
 <section class="level" id="s4" aria-labelledby="h-s4">
-  <div class="lvhead"><div class="hex">4</div><h2 id="h-s4">Three-stage compression — cut, round coarsely, pack tightly</h2></div>
-  <div class="tags"><span class="tag nn">Method: pruning → quantization → Huffman coding</span><span class="tag fly">Everyday: packing for a move</span><span class="tag src">Source: Deep Compression</span></div>
+  <div class="lvhead"><div class="hex">4</div><h2 id="h-s4">압축 3단계 — 지우고, 거칠게 적고, 차곡차곡</h2></div>
+  <div class="tags"><span class="tag nn">방법: 가지치기 → 양자화 → 허프만 부호</span><span class="tag fly">일상: 이삿짐 싸기</span><span class="tag src">문헌: Deep Compression</span></div>
 
-  <div class="say situ" data-who="doc"><img class="who" data-who="doc" data-mood="front" alt="" aria-hidden="true"><div><b class="name">博士</b><p>An AI model is too big to fit in a phone app's install file. Do I have to use just one way to shrink it?</p></div></div>
+  <div class="say situ" data-who="doc"><img class="who" data-who="doc" data-mood="front" alt="" aria-hidden="true"><div><b class="name">博士</b><p>휴대폰 앱 설치 파일에 AI 모델을 넣으려니 너무 커요. 줄이는 방법을 하나만 써야 하나요?</p></div></div>
 
   <p>Deep Compressionは三つの段階をつなぎました。① 枝刈りで結線を減らして再学習、② 残った重みをいくつかの代表値にまとめてビットを減らし（結線一つを32ビットから5ビットへ）、③ よく出る値に短い符号を与える<span class="jt" data-tip="ハフマン符号">ハフマン符号</span>で保存しました。その結果、AlexNetを240MBから6.9MBへ（約35倍）、VGG-16を552MBから11.3MBへ（約49倍）に減らしても精度を失いませんでした<sup>[11]</sup>。下で4章の判定器に同じ順番を当てはめ、段階ごとの大きさを測ってみます。</p>
 
   <div class="whymath">
     <div class="why">
-      <h4>Why use several methods in turn?</h4>
+      <h4>왜 여러 방법을 차례로 쓰나</h4>
       <ol>
-        <li><b>Problem:</b> using just one method hard makes accuracy collapse (95% in ③, 2 bits in ②).</li>
-        <li><b>Limit of the earlier methods:</b> pruning cuts the count, quantization cuts the size of each number. Each has its own limit.</li>
+        <li><b>문제 상황:</b> 한 가지 방법만 세게 쓰면 정확도가 무너집니다(③의 95%, ②의 2비트).</li>
+        <li><b>앞 방법의 한계:</b> 가지치기는 개수를, 양자화는 숫자 하나의 크기를 줄입니다. 각자 한계가 있습니다.</li>
         <li><b>解決策:</b> 減らす対象がそれぞれ違うので、掛け算で積み重なります。個数が10分の1 × 大きさが4分の1なら、約40分の1になります。それぞれの方法は、精度がほとんど落ちない範囲でだけ使います。</li>
       </ol>
-      <div class="easy"><b>In plain terms</b> — when moving house, you throw away what you don't need (pruning), vacuum-pack the clothes (quantization), and stack the boxes tightly (Huffman). Doing just one leaves you short of truck space.</div>
+      <div class="easy"><b>쉽게 말하면</b> — 이삿짐은 안 쓰는 것을 버리고(가지치기), 옷은 압축 팩에 넣고(양자화), 상자를 빈틈없이 쌓습니다(허프만). 하나만 해서는 트럭이 모자랍니다.</div>
     </div>
     <div class="math">
       <h4>数式が苦手な助手が代わりに聞きます</h4>
-      <div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="shock" alt="" aria-hidden="true"><div><b class="name">助手（ハル）</b><p>How many times is 240MB to 6.9MB? And how do the per-stage factors combine?</p></div></div>
-      <div class="school">In school math terms: <b>division</b> and a <b>chain of multiplications</b> (products of ratios)</div>
-      <div class="inwords"><b>In words first</b> — multiply the reduction factors of every stage together, and you get the total factor by which the size shrank.</div>
-        <div class="eq">Total compression factor = <em>stage 1 factor</em> × <em>stage 2 factor</em> × <b>stage 3 factor</b></div>
+      <div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="shock" alt="" aria-hidden="true"><div><b class="name">助手（ハル）</b><p>240MB가 6.9MB면 몇 배예요? 그리고 단계별 배수는 어떻게 합쳐져요?</p></div></div>
+      <div class="school">학교 수학으로 보면: <b>나눗셈</b>과 <b>곱셈의 연쇄</b> (비율의 곱)</div>
+      <div class="inwords"><b>말로 먼저</b> — 단계마다 줄인 배수를 모두 곱하면 전체로 몇 배 줄었는지가 나옵니다.</div>
+        <div class="eq">전체 압축 배수 = <em>단계 1 배수</em> × <em>단계 2 배수</em> × <b>단계 3 배수</b></div>
       <table>
         <tr><td>Compression factor</td><td>Original size ÷ reduced size</td></tr>
       </table>
-      <div class="try"><b>Try the numbers</b> — 240 ÷ 6.9 ≈ <b>34.8×</b><br>Example: count 9× × bits 32→5 (6.4×) gives 9 × 6.4 = 57.6×<br>The position markers add overhead, so in practice it's less than that</div>
-      <div class="say" data-who="asst" style="margin-top:8px"><img class="who" data-who="asst" data-mood="spark" alt="" aria-hidden="true"><div><b class="name">助手（ハル）</b><p>Factors multiply, so several small stages can add up to a big effect.</p></div></div>
+      <div class="try"><b>숫자로 한 번 해 보기</b> — 240 ÷ 6.9 ≈ <b>34.8배</b><br>예: 개수 9배 × 비트 32→5 (6.4배)이면 9 × 6.4 = 57.6배<br>위치 표시 몫이 붙어 실제로는 그보다 작아진다</div>
+      <div class="say" data-who="asst" style="margin-top:8px"><img class="who" data-who="asst" data-mood="spark" alt="" aria-hidden="true"><div><b class="name">助手（ハル）</b><p>배수는 곱으로 쌓이니까 작은 단계 여러 개가 큰 효과를 내네요.</p></div></div>
     </div>
   </div>
 
   <div class="pair">
-    <div class="an"><h4>日常でいえば</h4><p>Packing for a move, three steps. Throw things away → vacuum pack → stack tightly. Each step is small, but together they shrink a truck down to a car.</p></div>
-    <div class="nn"><h4>AIでは</h4><p>Models that go into apps usually combine several compressions. You measure accuracy after each stage and stop at the stage where loss starts to appear.</p></div>
+    <div class="an"><h4>日常でいえば</h4><p>이삿짐 싸기 세 단계. 버리기 → 압축 팩 → 빈틈없이 쌓기. 각 단계는 조금씩이지만 합치면 트럭 한 대가 승용차 한 대로 줄어듭니다.</p></div>
+    <div class="nn"><h4>AIでは</h4><p>앱에 넣는 모델은 대부분 여러 압축을 함께 씁니다. 단계마다 정확도를 재서 손실이 생기는 단계에서 멈춥니다.</p></div>
   </div>
 
   <div class="talkrow" aria-label="段階の会話">
-    <div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" alt="" aria-hidden="true"><div><b class="name">博士</b><p>Add the stages one at a time. Where does accuracy first drop?</p></div></div>
-    <div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="wow" alt="" aria-hidden="true"><div><b class="name">アバボット</b><p>Three stages means three losses, right?</p></div></div>
-    <div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="point" alt="" aria-hidden="true"><div><b class="name">ショウジョウバエ研究員</b><p>Look at the accuracy numbers under the bars. There's barely any loss.</p></div></div>
+    <div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" alt="" aria-hidden="true"><div><b class="name">博士</b><p>단계를 하나씩 더해 보세요. 정확도는 어디서 처음 떨어지나요?</p></div></div>
+    <div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="wow" alt="" aria-hidden="true"><div><b class="name">アバボット</b><p>세 단계면 세 번 손해 보는 거 아냐?</p></div></div>
+    <div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="point" alt="" aria-hidden="true"><div><b class="name">ショウジョウバエ研究員</b><p>막대 밑의 정확도 숫자를 봐. 손해가 있긴 한지.</p></div></div>
   </div>
 
   <div class="panel" id="p4">
-    <p class="ptitle">Dashboard ④ Three-stage compression — add the stages one at a time</p>
+    <p class="ptitle">대시보드 ④ 압축 3단계 — 단계를 하나씩 더하기</p>
     <div class="ctrl"><div class="group"><span class="glabel">Stage</span><button class="bt" data-st="0" aria-pressed="true">元（32ビット）</button><button class="bt" data-st="1">＋枝刈り90%・再学習</button><button class="bt" data-st="2">＋5ビット量子化</button><button class="bt" data-st="3">＋ハフマン符号</button></div></div>
-    <div class="cwrap"><canvas id="c4" width="980" height="300" class="wide" aria-label="Bars of storage size per stage and accuracy; on the right, the paper's AlexNet and VGG-16 results"></canvas></div>
+    <div class="cwrap"><canvas id="c4" width="980" height="300" class="wide" aria-label="단계별 저장 크기 막대와 정확도, 오른쪽은 논문의 AlexNet·VGG-16 결과"></canvas></div>
     <div class="kpis">
       <div class="kpi i"><b id="k4a">-</b><span>Storage size (bits)</span></div>
       <div class="kpi g"><b id="k4b">-</b><span>Accuracy</span></div>
       <div class="kpi a"><b id="k4c">-</b><span>Compression factor vs original</span></div>
-      <div class="kpi m"><b>About 35×</b><span>AlexNet compression factor in the paper<sup>[11]</sup></span></div>
+      <div class="kpi m"><b>약 35배</b><span>논문의 AlexNet 압축 배수<sup>[11]</sup></span></div>
     </div>
     <div class="insight" id="i4" aria-live="polite"></div>
   </div>
@@ -783,79 +784,79 @@ details.crowd summary{cursor:pointer;color:var(--info);font-weight:700;font-size
     <h4>解説</h4>
     <ol>
       <li>元は195 × 32 = 6,240ビットです。枝刈り90%と位置の記録（重みごとに8ビット）で約800ビット、5ビットで記録すると約260ビットになります。</li>
-      <li>Huffman coding shrinks it a bit more by writing frequent values with short codes. Accuracy stays at 97.8% through all three stages.</li>
-      <li>The compression factor of this toy classifier differs from the paper's. How much you can shrink depends on the model's structure and size.</li>
+      <li>허프만 부호는 자주 나오는 값을 짧게 적어 조금 더 줄입니다. 정확도는 세 단계 모두 97.8% 그대로입니다.</li>
+      <li>이 장난감 판정기의 압축 배수는 논문과 다릅니다. 모델 구조와 크기에 따라 줄일 수 있는 정도가 달라지기 때문입니다.</li>
     </ol>
   </div>
-  <div class="lim"><b>Limit of this step</b> — we carved down an existing model. Could we build a small model from the start and have it learn from a big one?</div>
-  <div class="interp"><b>Interpretation sentence</b> — when reading compression results, check "how many times smaller" along with "at which stage did accuracy first drop", so you can decide where to stop.</div>
+  <div class="lim"><b>この段階の限界</b> — すでにあるモデルを削りました。最初から小さなモデルを作り、大きなモデルに学ばせることはできないでしょうか？</div>
+  <div class="interp"><b>解釈の一文</b> — 圧縮の結果を見るときは「何倍に減ったか」とあわせて「どの段階で正解率が初めて下がったか」を確かめると、どこで止めるかを決められます。</div>
   <div class="quiz" data-quiz="q4"></div>
 </section>
 
 <aside class="rest" id="rest1" aria-label="インターンのモアの休憩">
-  <div class="say" data-who="moa"><img class="who" data-who="moa" data-mood="tea" alt="" aria-hidden="true"><div><b class="name">インターンのモア · 休憩</b><p>Tea break? We're halfway. The core point so far: <b>don't cut hard in one go; stack several methods up to the point where loss is negligible.</b></p><p>If you're short on time, you can skip ahead to the <a href="#summary">summary table</a>. In ⑦, three people in the audience each bring out a device.</p></div></div>
+  <div class="say" data-who="moa"><img class="who" data-who="moa" data-mood="tea" alt="" aria-hidden="true"><div><b class="name">インターンのモア · 休憩</b><p>お茶でも一杯どうぞ。ここまでの要点は一つです。<b>一度に強く削らず、損失のない線まで複数の方法を重ねる。</b></p><p>お急ぎなら<a href="#summary">まとめ表</a>へ飛ばしても大丈夫です。⑦では観客席の三人がそれぞれ機器を持って出てきます。</p></div></div>
 </aside>
 
 <!-- ===================== 단계 ⑤ ===================== -->
 <section class="level" id="s5" aria-labelledby="h-s5">
-  <div class="lvhead"><div class="hex">5</div><h2 id="h-s5">Knowledge distillation — a big teacher teaches a small student</h2></div>
-  <div class="tags"><span class="tag nn">Method: train the student on the teacher model's answers (probabilities)</span><span class="tag fly">Everyday: a senior's mistake notebook</span><span class="tag src">Source: Hinton et al. 2015</span></div>
+  <div class="lvhead"><div class="hex">5</div><h2 id="h-s5">知識蒸留 — 大きな先生が小さな生徒に教える</h2></div>
+  <div class="tags"><span class="tag nn">方法：先生モデルの答え（確率）で生徒モデルを学習</span><span class="tag fly">日常：先輩の間違いノート</span><span class="tag src">文献：Hinton ら 2015</span></div>
 
-  <div class="say situ" data-who="doc"><img class="who" data-who="doc" data-mood="front" alt="" aria-hidden="true"><div><b class="name">博士</b><p>I want to train a small model, but I have only 9 labeled images. There are 150 unlabeled ones. Could a big model help?</p></div></div>
+  <div class="say situ" data-who="doc"><img class="who" data-who="doc" data-mood="front" alt="" aria-hidden="true"><div><b class="name">博士</b><p>小さなモデルを新しく教えたいのですが、正解つきの画像は 9 枚しかありません。正解のない画像は 150 枚あります。大きなモデルが手伝えるでしょうか？</p></div></div>
 
   <p>Hintonらは、大きなモデル（先生）の知識を小さなモデル（生徒）へ移す<span class="jt" data-tip="知識蒸留">知識蒸留</span>を提案しました。生徒は正解一つ（横の線！）だけを学ぶのではなく、先生が出した<b>確率全体</b>（横の線0.9、斜めの線0.08、縦の線0.02）にならって学びます。確率を<b>温度T</b>で割って柔らかく広げると、「斜めは縦より横に似ている」といった情報まで伝わります<sup>[25]</sup>。ここの生徒は、ピクセル64個ではなく横線・縦線の平均16個だけを見る小さなモデルです（重み51個、先生のおよそ4分の1）。</p>
 
   <div class="whymath">
     <div class="why">
-      <h4>Why learn the teacher's probabilities?</h4>
+      <h4>なぜ先生の確率を学ぶのか</h4>
       <ol>
-        <li><b>Problem:</b> if you train a small model on only 9 labeled images, there isn't enough to learn from.</li>
-        <li><b>Limit of the earlier approach:</b> labeling more data costs human time and money.</li>
-        <li><b>Solution:</b> a teacher that already learned well labels 150 unlabeled images, including how confident it is. The student learns from many more examples and richer answers.</li>
+        <li><b>問題の状況：</b>小さなモデルを正解 9 枚だけで教えると、学ぶ材料が少なすぎます。</li>
+        <li><b>前の方法の限界：</b>正解を増やすには、人の時間とお金がかかります。</li>
+        <li><b>解決策：</b>すでによく学んだ先生が、正解のない画像 150 枚に答えを付けてあげます。しかも「どのくらい確信しているか」まで一緒にです。生徒はずっと多くの例で、より豊かな答えから学びます。</li>
       </ol>
-      <div class="easy"><b>In plain terms</b> — it's like handing down a mistake notebook from a senior that notes not only the answers but also "this option is easy to confuse".</div>
+      <div class="easy"><b>簡単に言うと</b> — 先輩が問題集に正解だけでなく「この選択肢は紛らわしい」まで書き込んだ間違いノートを譲るようなものです。</div>
     </div>
     <div class="math">
       <h4>数式が苦手な助手が代わりに聞きます</h4>
-      <div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="shock" alt="" aria-hidden="true"><div><b class="name">助手（ハル）</b><p>How do the probabilities change when you divide by the temperature?</p></div></div>
-      <div class="school">In school math terms: the <b>exponential function</b> eˣ and <b>ratios</b></div>
-      <div class="inwords"><b>In words first</b> — divide each score by the temperature T, raise e to that power, then divide by the total. The larger T is, the more evenly spread the probabilities.</div>
-        <div class="eq">Probabilityᵢ = e<sup>scoreᵢ ÷ <b>T</b></sup> ÷ Σ e<sup>scoreⱼ ÷ <b>T</b></sup></div>
+      <div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="shock" alt="" aria-hidden="true"><div><b class="name">助手（ハル）</b><p>「温度で割る」と確率はどう変わるのですか？</p></div></div>
+      <div class="school">中学の数学で言うと：<b>指数関数</b> eˣ と <b>割合</b></div>
+      <div class="inwords"><b>ことばで先に</b> — 点数を温度 T で割ってから e の累乗にし、全体の和で割ります。T が大きいほど確率がなめらかに広がります。</div>
+        <div class="eq">確率ᵢ = e<sup>点数ᵢ ÷ <b>T</b></sup> ÷ Σ e<sup>点数ⱼ ÷ <b>T</b></sup></div>
       <table>
         <tr><td>T = 1</td><td>Ordinary probability</td></tr>
-        <tr><td>T larger</td><td>Score gaps shrink, so probabilities spread more evenly</td></tr>
-        <tr><td>e</td><td>The number about 2.718 (Chapter 1 ③). Raised to a power, it's always positive</td></tr>
-          <tr><td>Σ</td><td>"Sigma". Means sum over all answers j</td></tr>
-          <tr><td>i, j</td><td>The answer's index. i is the answer whose probability we're computing; j runs over all answers when summing</td></tr>
+        <tr><td>T larger</td><td>点数の差が縮み、確率がなめらかに広がる</td></tr>
+        <tr><td>e</td><td>約 2.718 の数（1章 ③）。累乗すると常に正の数になる</td></tr>
+          <tr><td>Σ</td><td>「シグマ」。すべての答え j について足し合わせるという記号</td></tr>
+          <tr><td>i, j</td><td>答えの番号。i は今確率を求めている答え、j は足すときに順に回るすべての答え</td></tr>
         </table>
-      <div class="try"><b>Try the numbers</b> — scores (4, 2, 0)<br>T = 1: e⁴ : e² : e⁰ ≈ 54.6 : 7.4 : 1 → <b>0.87 : 0.12 : 0.02</b><br>T = 4: e¹ : e^0.5 : e⁰ ≈ 2.72 : 1.65 : 1 → <b>0.51 : 0.31 : 0.19</b></div>
-      <div class="say" data-who="asst" style="margin-top:8px"><img class="who" data-who="asst" data-mood="spark" alt="" aria-hidden="true"><div><b class="name">助手（ハル）</b><p>Raising the temperature makes the 2nd and 3rd answers visible too. So that's the information about how similar they are.</p></div></div>
+      <div class="try"><b>数字で一度やってみる</b> — 点数 (4, 2, 0)<br>T = 1：e⁴ : e² : e⁰ ≈ 54.6 : 7.4 : 1 → <b>0.87 : 0.12 : 0.02</b><br>T = 4：e¹ : e^0.5 : e⁰ ≈ 2.72 : 1.65 : 1 → <b>0.51 : 0.31 : 0.19</b></div>
+      <div class="say" data-who="asst" style="margin-top:8px"><img class="who" data-who="asst" data-mood="spark" alt="" aria-hidden="true"><div><b class="name">助手（ハル）</b><p>温度を上げると 2 位、3 位の答えもよく見えますね。それが「似ている度合い」の情報なんですね。</p></div></div>
     </div>
   </div>
 
   <div class="pair">
-    <div class="an"><h4>日常でいえば</h4><p>Like a newcomer studying from a senior's mistake notebook. Even if you're not as sharp as the senior, you catch up quickly with the organized tips.</p></div>
-    <div class="nn"><h4>AIでは</h4><p>It's common to train small models on the answers of large language models and release them for phones and laptops. The downside is that the student can also learn the teacher's mistakes.</p></div>
+    <div class="an"><h4>日常でいえば</h4><p>新人が先輩の間違いノートで勉強するのと同じです。先輩ほど頭が大きくなくても、整理されたコツで早く追いつけます。</p></div>
+    <div class="nn"><h4>AIでは</h4><p>大きな言語モデルの答えで小さなモデルを教え、スマホやノートPC向けに出すことがよくあります。その代わり、生徒は先生の失敗まで学んでしまうことがあります。</p></div>
   </div>
 
   <div class="talkrow" aria-label="段階の会話">
-    <div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" alt="" aria-hidden="true"><div><b class="name">博士</b><p>Which learns better: a student who studied alone on 9 labeled images, or one who learned from 150 images the teacher labeled?</p></div></div>
-    <div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="meh" alt="" aria-hidden="true"><div><b class="name">アバボット</b><p>Real correct answers are the best. The teacher's answers could be wrong too.</p></div></div>
-    <div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="point" alt="" aria-hidden="true"><div><b class="name">ショウジョウバエ研究員</b><p>That's fair. Still, 9 images is too few. Press both and see.</p></div></div>
+    <div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" alt="" aria-hidden="true"><div><b class="name">博士</b><p>正解 9 枚だけで一人で学んだ生徒と、先生が答えを付けた 150 枚で学んだ生徒、どちらがよくできるでしょうか？</p></div></div>
+    <div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="meh" alt="" aria-hidden="true"><div><b class="name">アバボット</b><p>本物の正解が一番に決まってる。先生の答えは間違うこともあるし。</p></div></div>
+    <div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="point" alt="" aria-hidden="true"><div><b class="name">ショウジョウバエ研究員</b><p>その通りだね。でも 9 枚では少なすぎる。両方押してみて。</p></div></div>
   </div>
 
   <div class="panel" id="p5">
-    <p class="ptitle">Dashboard ⑤ Knowledge distillation — what does the student learn from?</p>
+    <p class="ptitle">ダッシュボード ⑤ 知識蒸留 — 生徒は何で学ぶのか</p>
     <div class="ctrl">
-      <div class="group"><span class="glabel">The student's study material</span><button class="bt" data-sd="own" aria-pressed="true">Only 9 labeled images</button><button class="bt" data-sd="hard">先生が正解を一つずつ付けた150枚</button><button class="bt" data-sd="soft">150 images the teacher labeled with probabilities</button></div>
+      <div class="group"><span class="glabel">生徒の勉強材料</span><button class="bt" data-sd="own" aria-pressed="true">正解つきの 9 枚だけ</button><button class="bt" data-sd="hard">先生が正解を一つずつ付けた150枚</button><button class="bt" data-sd="soft">先生が確率をつけた 150 枚</button></div>
       <div class="group"><span class="glabel">Temperature T</span><button class="bt" data-t="1" aria-pressed="true">1</button><button class="bt" data-t="4">4</button></div>
     </div>
-    <div class="cwrap"><canvas id="c5" width="980" height="200" class="wide" aria-label="Probability bars the teacher assigned to one image, and accuracy bars for the three students"></canvas></div>
+    <div class="cwrap"><canvas id="c5" width="980" height="200" class="wide" aria-label="先生が画像 1 枚につけた確率の棒と、三人の生徒の正解率の棒"></canvas></div>
     <div class="kpis">
-      <div class="kpi g"><b id="k5a">-</b><span>Student accuracy (90-image test)</span></div>
+      <div class="kpi g"><b id="k5a">-</b><span>生徒の正解率（テスト 90 枚）</span></div>
       <div class="kpi i"><b id="k5b">97.8%</b><span>Teacher accuracy</span></div>
-      <div class="kpi a"><b>51 : 195</b><span>Student : teacher weight count</span></div>
-      <div class="kpi r"><b id="k5d">-</b><span>Examples the student saw</span></div>
+      <div class="kpi a"><b>51 : 195</b><span>生徒 : 先生の重みの数</span></div>
+      <div class="kpi r"><b id="k5d">-</b><span>生徒が見た例の数</span></div>
     </div>
     <div class="insight" id="i5" aria-live="polite"></div>
   </div>
@@ -863,73 +864,73 @@ details.crowd summary{cursor:pointer;color:var(--info);font-weight:700;font-size
   <div class="explain">
     <h4>解説</h4>
     <ol>
-      <li>The student who learned alone from 9 labeled images scores 83.3%; the student who learned from 150 images the teacher labeled scores 94.4%. With a quarter of the teacher's size, it nearly catches up in performance.</li>
-      <li>In this small experiment, "learning from probabilities" and "learning from a single answer" made little difference. Raising the temperature to 4 actually lowered it a little. The "how similar" information in the probabilities shines more when there are many classes that look alike<sup>[25]</sup>.</li>
-      <li>The student (averaging 16 values) has a simple structure, so it can't surpass the teacher (97.8%).</li>
+      <li>正解 9 枚だけで一人で学んだ生徒は 83.3%、先生が答えを付けた 150 枚で学んだ生徒は 94.4% です。先生の 4 分の 1 の大きさで、成績はほぼ追いつきます。</li>
+      <li>この小さな実験では、「確率で学ぶ」と「正解一つで学ぶ」の差はそれほど大きくありませんでした。温度を 4 に上げるとむしろ少し下がります。確率に含まれる「似ている度合い」の情報は、分類するクラスが多く互いに似ている問題でより生きてきます<sup>[25]</sup>。</li>
+      <li>生徒（16 個の平均）は構造が単純なので、先生（97.8%）を超えることはできません。</li>
     </ol>
   </div>
-  <div class="lim"><b>Limit of this step</b> — so far we've reduced numbers. But could we change how computation itself works and build something light from the start?</div>
-  <div class="interp"><b>Interpretation sentence</b> — when using "a small model that carries a big model's knowledge", check on the same test set whether the teacher's weaknesses (the kinds of mistakes it makes) have carried over to the student.</div>
+  <div class="lim"><b>この段階の限界</b> — ここまでは数を減らしてきました。では、計算のしかた自体を変えて、最初から軽く作ることはできないでしょうか？</div>
+  <div class="interp"><b>解釈の一文</b> — 「大きなモデルの知識を持つ小さなモデル」を使うときは、先生モデルの弱点（間違えやすいタイプ）が生徒にも移っていないか、同じテストで確かめます。</div>
   <div class="quiz" data-quiz="q5"></div>
 </section>
 
 <!-- ===================== 단계 ⑥ ===================== -->
 <section class="level" id="s6" aria-labelledby="h-s6">
-  <div class="lvhead"><div class="hex">6</div><h2 id="h-s6">Light structure — split the computation into two steps</h2></div>
-  <div class="tags"><span class="tag nn">Method: depthwise separable convolution (MobileNet)</span><span class="tag fly">Everyday: splitting up an assembly line</span><span class="tag src">Source: MobileNets</span></div>
+  <div class="lvhead"><div class="hex">6</div><h2 id="h-s6">軽い構造 — 計算を二段に分けて行う</h2></div>
+  <div class="tags"><span class="tag nn">方法：深さ方向に分けた畳み込み（MobileNet）</span><span class="tag fly">日常：工程の分割</span><span class="tag src">文献：MobileNets</span></div>
 
-  <div class="say situ" data-who="doc"><img class="who" data-who="doc" data-mood="front" alt="" aria-hidden="true"><div><b class="name">博士</b><p>For real-time object recognition on a phone camera, each frame has to finish in tens of milliseconds. Is just trimming the numbers enough?</p></div></div>
+  <div class="say situ" data-who="doc"><img class="who" data-who="doc" data-mood="front" alt="" aria-hidden="true"><div><b class="name">博士</b><p>スマホのカメラでリアルタイムに物体を認識するには、一枚を数十 ms 以内に計算し終えなければなりません。数を削るだけで足りるでしょうか？</p></div></div>
 
   <p>写真のモデルは、小さな窓（例: 3×3）を絵の上でずらしながら計算する<span class="jt" data-tip="畳み込み">畳み込み</span>を何層も重ねます。ふつうの畳み込みでは、窓一つが入力の色の表（チャンネル）M枚を一度に見て、出力の表N枚を作ります。MobileNetはこれを二つに分けました。① 表ごとに別々に3×3の窓を回し（深さごと）、② 1×1の窓で表どうしを混ぜます（点ごと）。3×3の窓で計算量がおよそ8〜9分の1に減り、精度はわずかしか落ちないと報告しました<sup>[26]</sup>。</p>
 
   <div class="whymath">
     <div class="why">
-      <h4>Why does splitting make it lighter?</h4>
+      <h4>なぜ二つに分けると軽くなるのか</h4>
       <ol>
-        <li><b>Problem:</b> a regular convolution does "looking at shapes" and "mixing channels" in one step, so the multiplication count grows as k² × M × N.</li>
-        <li><b>Limit of the earlier methods:</b> quantization and pruning only trim existing computation; the way it's computed stays the same.</li>
-        <li><b>Solution:</b> do shape-looking (k² per channel) and channel-mixing (M × N) separately, and the product turns into a sum. k² × M + M × N is much smaller than k² × M × N.</li>
+        <li><b>問題の状況：</b>普通の畳み込みは「形を見る」と「板を混ぜる」を一度にするので、掛け算の数が k² × M × N と大きくなります。</li>
+        <li><b>前の方法の限界：</b>量子化・枝刈りは既存の計算を削るだけで、計算のしかたはそのままです。</li>
+        <li><b>解決策：</b>形を見る（板ごとに k²）と板を混ぜる（M × N）を別々にすると、掛け算が足し算に変わります。k² × M + M × N は k² × M × N よりずっと小さくなります。</li>
       </ol>
-      <div class="easy"><b>In plain terms</b> — in a factory, if one person does both cutting and sewing, splitting it into a cutting team and a sewing team cuts the total work sharply.</div>
+      <div class="easy"><b>簡単に言うと</b> — 工場で一人が裁断と縫製を同時にしていたのを、裁断担当と縫製担当に分けると、全体の動きがぐっと減るようなものです。</div>
     </div>
     <div class="math">
       <h4>数式が苦手な助手が代わりに聞きます</h4>
-      <div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="shock" alt="" aria-hidden="true"><div><b class="name">助手（ハル）</b><p>Where does the "8–9×" come from?</p></div></div>
-      <div class="school">In school math terms: <b>adding fractions</b> and <b>reducing fractions</b></div>
-      <div class="inwords"><b>In words first</b> — divide the separable convolution's cost by the regular one; F and M cancel out, leaving only the channel count N and window size k.</div>
+      <div class="say" data-who="asst"><img class="who" data-who="asst" data-mood="shock" alt="" aria-hidden="true"><div><b class="name">助手（ハル）</b><p>「8～9 倍」はどうやって出るのですか？</p></div></div>
+      <div class="school">中学の数学で言うと：<b>分数の足し算</b>と<b>約分</b></div>
+      <div class="inwords"><b>ことばで先に</b> — 分離した畳み込みの計算量を普通の畳み込みで割ると、F と M が約分されて消え、板の数 N と窓の大きさ k だけが残ります。</div>
         <div class="eq">Separable ÷ regular = ( k²·M·F² + M·N·F² ) ÷ ( k²·M·N·F² ) = 1/<b>N</b> + 1/<b>k²</b></div>
       <table>
-        <tr><td>k</td><td>Side of the window (3)</td></tr>
-        <tr><td>M, N</td><td>Input and output channel counts</td></tr>
-        <tr><td>F</td><td>Image side length (cancels out)</td></tr>
+        <tr><td>k</td><td>窓の一辺 (3)</td></tr>
+        <tr><td>M, N</td><td>入力・出力の板の数</td></tr>
+        <tr><td>F</td><td>絵の一辺の大きさ（約分されて消える）</td></tr>
         <tr><td>·</td><td>Multiply. k²·M means k² × M</td></tr>
         </table>
-      <div class="try"><b>Try the numbers</b> — k = 3, N = 256<br>1/256 + 1/9 ≈ 0.0039 + 0.1111 = <b>0.115</b><br>→ about 11.5% of the regular convolution = about <b>8.7× lighter</b></div>
-      <div class="say" data-who="asst" style="margin-top:8px"><img class="who" data-who="asst" data-mood="spark" alt="" aria-hidden="true"><div><b class="name">助手（ハル）</b><p>When N is large, 1/N is nearly zero, so it approaches 1/9 → about 9×.</p></div></div>
+      <div class="try"><b>数字で一度やってみる</b> — k = 3、N = 256<br>1/256 + 1/9 ≈ 0.0039 + 0.1111 = <b>0.115</b><br>→ 普通の畳み込みの約 11.5% = 約 <b>8.7 倍</b> 軽い</div>
+      <div class="say" data-who="asst" style="margin-top:8px"><img class="who" data-who="asst" data-mood="spark" alt="" aria-hidden="true"><div><b class="name">助手（ハル）</b><p>N が大きいと 1/N はほぼ 0 だから、結局 1/9 → 9 倍に近づくんですね。</p></div></div>
     </div>
   </div>
 
   <div class="pair">
-    <div class="an"><h4>日常でいえば</h4><p>Splitting the assembly line. Separating cutting and sewing makes each step simpler, which reduces the total work.</p></div>
-    <div class="nn"><h4>AIでは</h4><p>Phone camera apps, drones, and factory vision inspectors use these light structures by default. Some build the light structure first and then add the compression from ② and ③.</p></div>
+    <div class="an"><h4>日常でいえば</h4><p>工程の分割です。裁断と縫製を分けると、それぞれの工程が単純になり、全体の作業量が減ります。</p></div>
+    <div class="nn"><h4>AIでは</h4><p>スマホのカメラアプリ、ドローン、工場の画像検査機のモデルは、こうした軽い構造を基本にしています。構造を軽く作った上で、②・③の圧縮を重ねることもあります。</p></div>
   </div>
 
   <div class="talkrow" aria-label="段階の会話">
-    <div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" alt="" aria-hidden="true"><div><b class="name">博士</b><p>As the output channel count N grows, what happens to the savings factor?</p></div></div>
-    <div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="chart" alt="" aria-hidden="true"><div><b class="name">アバボット</b><p>If N gets bigger, the savings should keep growing forever!</p></div></div>
-    <div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="point" alt="" aria-hidden="true"><div><b class="name">ショウジョウバエ研究員</b><p>Look at the formula. It never goes below 1/9.</p></div></div>
+    <div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" alt="" aria-hidden="true"><div><b class="name">博士</b><p>出力の板の数 N を増やすと、節約の倍数はどうなるでしょう？</p></div></div>
+    <div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="chart" alt="" aria-hidden="true"><div><b class="name">アバボット</b><p>N が大きくなれば、どこまでも節約できるだろ！</p></div></div>
+    <div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="point" alt="" aria-hidden="true"><div><b class="name">ショウジョウバエ研究員</b><p>式を見て。1/9 より下には下がらないよ。</p></div></div>
   </div>
 
   <div class="panel" id="p6">
-    <p class="ptitle">Dashboard ⑥ Convolution cost — regular vs separable</p>
+    <p class="ptitle">ダッシュボード ⑥ 畳み込みの計算量 — 普通 vs 分離</p>
     <div class="ctrl">
       <div class="group"><span class="glabel">Window size k</span><button class="bt" data-k="3" aria-pressed="true">3×3</button><button class="bt" data-k="5">5×5</button></div>
-      <div class="group"><span class="glabel">Channels M = N</span><input type="range" id="p6s" min="4" max="10" value="8" aria-label="Channel count (power of 2)"><span class="val" id="p6sv">256</span></div>
+      <div class="group"><span class="glabel">Channels M = N</span><input type="range" id="p6s" min="4" max="10" value="8" aria-label="板の数（2 のべき乗）"><span class="val" id="p6sv">256</span></div>
     </div>
-    <div class="cwrap"><canvas id="c6" width="980" height="280" class="wide" aria-label="Bars of multiplication counts for regular and separable convolution; a line of savings factor vs channel count"></canvas></div>
+    <div class="cwrap"><canvas id="c6" width="980" height="280" class="wide" aria-label="普通の畳み込みと分離畳み込みの掛け算の数の棒、板の数による節約倍数の線"></canvas></div>
     <div class="kpis">
-      <div class="kpi r"><b id="k6a">-</b><span>Regular convolution multiplications (14×14 image)</span></div>
-      <div class="kpi g"><b id="k6b">-</b><span>Separable convolution multiplications</span></div>
+      <div class="kpi r"><b id="k6a">-</b><span>普通の畳み込みの掛け算の数（絵 14×14）</span></div>
+      <div class="kpi g"><b id="k6b">-</b><span>分離畳み込みの掛け算の数</span></div>
       <div class="kpi a"><b id="k6c">-</b><span>Savings factor</span></div>
       <div class="kpi i"><b id="k6d">-</b><span>Upper limit (k²)</span></div>
     </div>
@@ -939,56 +940,56 @@ details.crowd summary{cursor:pointer;color:var(--info);font-weight:700;font-size
   <div class="explain">
     <h4>解説</h4>
     <ol>
-      <li>With a 3×3 window, 256 channels, and a 14×14 feature map, a standard convolution takes about 115.6 million multiplications, while a separable convolution takes about 13.3 million. That's roughly 8.7 times fewer.</li>
-      <li>Even as the channel count grows, the savings factor can't exceed 9 (= 3²). With a 5×5 window, the limit is 25.</li>
-      <li>Splitting the computation reduces expressiveness a bit; MobileNet traded a little accuracy for speed<sup>[26]</sup>.</li>
+      <li>3×3 창, 판 256개, 그림 14×14에서 보통 합성곱은 곱셈 약 1억 1,560만 번, 분리 합성곱은 약 1,330만 번입니다. 약 8.7배.</li>
+      <li>板の数を増やしても、節約の倍数は 9（= 3²）を超えられません。5×5 の窓なら上限は 25 です。</li>
+      <li>計算を分けると表現力が少し下がるため、MobileNet は正解率をわずかに譲って速度を得ました<sup>[26]</sup>。</li>
     </ol>
   </div>
-  <div class="lim"><b>Limit of this step</b> — we've collected several methods. But in practice each device has a different memory and time limit. Which one should we pick?</div>
-  <div class="interp"><b>Interpretation sentence</b> — when choosing a vision model for a device, look at "multiplications per photo (or processing time)" along with accuracy. At the same accuracy, the one with less computation is better for battery and heat.</div>
+  <div class="lim"><b>この段階の限界</b> — 複数の方法をまとめました。ところが実際には、機器ごとにメモリと時間の上限が違います。何を選べばよいのでしょうか？</div>
+  <div class="interp"><b>解釈の一文</b> — 機器に入れる画像モデルを選ぶときは、「正解率」とあわせて「画像 1 枚あたりの掛け算の数（または処理時間）」も受け取ってみます。同じ正解率なら計算が少ない方が、電池と発熱の面で有利です。</div>
   <div class="quiz" data-quiz="q6"></div>
 </section>
 
 <aside class="checkpt" id="chk2" aria-label="インターンのシアの確認">
-  <div class="say" data-who="sia"><img class="who" data-who="sia" data-mood="explain" alt="" aria-hidden="true"><div><b class="name">インターンのシア · 確認しました</b><p><b>So far:</b> compression stacks several methods multiplicatively (④), a small model learns from a big model's answers (⑤), and a computation method split in two makes it light (⑥).</p><p><b>Next:</b> choosing within each device's budget, and checking whether the shrunken models get weaker against the noise and attacks from Chapter 4.</p></div></div>
+  <div class="say" data-who="sia"><img class="who" data-who="sia" data-mood="explain" alt="" aria-hidden="true"><div><b class="name">インターンのシア · 確認しました</b><p><b>ここまで：</b>圧縮は複数の方法を重ねて掛け算で積み（④）、小さなモデルは大きなモデルの答えで学び（⑤）、計算のしかたは二つに分けて軽く作ります（⑥）。</p><p><b>次へ：</b>機器ごとに決まった予算の中で選ぶこと、そして削ったモデルが 4 章のノイズや攻撃に弱くならないかを見ます。</p></div></div>
 </aside>
 
 <!-- ===================== 단계 ⑦ ===================== -->
 <section class="level" id="s7" aria-labelledby="h-s7">
-  <div class="lvhead"><div class="hex">7</div><h2 id="h-s7">Choosing within a budget — size and time limits</h2></div>
-  <div class="tags"><span class="tag nn">Method: the most accurate candidate that stays within the limits</span><span class="tag fly">Everyday: truck, car, bicycle</span><span class="tag src">Summary of ①–⑤</span></div>
+  <div class="lvhead"><div class="hex">7</div><h2 id="h-s7">予算の中で選ぶ — 大きさと時間の上限</h2></div>
+  <div class="tags"><span class="tag nn">方法：上限を超えない候補のうち最も正確なもの</span><span class="tag fly">日常：トラック・乗用車・自転車</span><span class="tag src">①～⑤ の総まとめ</span></div>
 
-  <div class="say situ" data-who="doc"><img class="who" data-who="doc" data-mood="front" alt="" aria-hidden="true"><div><b class="name">博士</b><p>Three people in the audience each brought a device. They want the same classifier put on each one. What should I give each of them?</p></div></div>
+  <div class="say situ" data-who="doc"><img class="who" data-who="doc" data-mood="front" alt="" aria-hidden="true"><div><b class="name">博士</b><p>観客席の三人がそれぞれ機器を持ってきました。同じ判定器を各機器に入れてほしいそうです。機器ごとに何を選んであげればよいのでしょうか？</p></div></div>
 
-  <div class="crowdrow" style="justify-content:center;margin:10px 0 16px" aria-label="Three anonymous people holding devices">
-    <div class="seat"><img data-who="x1" data-mood="e13" alt="" aria-hidden="true"><span>X1 · Smartwatch (40MB, 20ms)</span></div>
-    <div class="seat"><img data-who="x2" data-mood="e13" alt="" aria-hidden="true"><span>X2 · Phone app (120MB, 60ms)</span></div>
-    <div class="seat"><img data-who="x3" data-mood="e16" alt="" aria-hidden="true"><span>X3 · Laptop (1GB, plenty)</span></div>
+  <div class="crowdrow" style="justify-content:center;margin:10px 0 16px" aria-label="機器を持った未公開の三人">
+    <div class="seat"><img data-who="x1" data-mood="e13" alt="" aria-hidden="true"><span>X1 · スマートウォッチ（40MB、20ms）</span></div>
+    <div class="seat"><img data-who="x2" data-mood="e13" alt="" aria-hidden="true"><span>X2 · スマホアプリ（120MB、60ms）</span></div>
+    <div class="seat"><img data-who="x3" data-mood="e16" alt="" aria-hidden="true"><span>X3 · ノートPC（1GB、余裕）</span></div>
   </div>
 
   <p>4章の判定器と同じ比率で大きくした仮想のモデル（重み1億個、32ビットで400MB）を考えます。候補は①〜⑤で作った6通りです。大きさはビット数と残った重みから計算し、処理時間は残った乗算の数に比例すると単純に見ます（元のモデル100msを基準）。精度はこのページの判定器で測った値です。上限を超える候補を消し、残った中で最も精度の高いものを選びます。</p>
 
   <div class="pair">
-    <div class="an"><h4>日常でいえば</h4><p>Dividing cargo among a truck, a car, and a bicycle. You choose the most necessary items among what each can carry.</p></div>
-    <div class="nn"><h4>AIでは</h4><p>Even for the same service, you build separate models for servers, phones, and watches. The device's memory, response time, and battery limits are set first, and then you find the most accurate combination within them.</p></div>
+    <div class="an"><h4>日常でいえば</h4><p>荷物をトラック・乗用車・自転車に分けて積むこと。積めるものの中から最も必要なものを選びます。</p></div>
+    <div class="nn"><h4>AIでは</h4><p>同じサービスでも、サーバー・スマホ・時計向けのモデルは別々に作ります。機器のメモリ・応答時間・電池の上限が先に決まり、その中で最も正確な組み合わせを探します。</p></div>
   </div>
 
   <div class="talkrow" aria-label="段階の会話">
-    <div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" alt="" aria-hidden="true"><div><b class="name">博士</b><p>What goes on X1, the smartwatch?</p></div></div>
-    <div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="happy" alt="" aria-hidden="true"><div><b class="name">アバボット</b><p>The most accurate original model! …Oh, that's 400MB.</p></div></div>
-    <div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="point" alt="" aria-hidden="true"><div><b class="name">ショウジョウバエ研究員</b><p>Press X1 and look at the candidates that get grayed out. The answer is the one at the top of what remains.</p></div></div>
-    <div class="say" data-who="x1"><img class="who" data-who="x1" data-mood="e04" alt="" aria-hidden="true"><div><b class="name">X1</b><p>(…the watch is full)</p></div></div>
+    <div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" alt="" aria-hidden="true"><div><b class="name">博士</b><p>X1 のスマートウォッチには何を入れられるでしょうか？</p></div></div>
+    <div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="happy" alt="" aria-hidden="true"><div><b class="name">アバボット</b><p>一番正確な元のモデル！…あ、400MB だ。</p></div></div>
+    <div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="point" alt="" aria-hidden="true"><div><b class="name">ショウジョウバエ研究員</b><p>X1 を押して、灰色で消える候補を見て。残ったものの中で上にあるのが答えだよ。</p></div></div>
+    <div class="say" data-who="x1"><img class="who" data-who="x1" data-mood="e04" alt="" aria-hidden="true"><div><b class="name">X1</b><p>（…時計はもういっぱい）</p></div></div>
   </div>
 
   <div class="panel" id="p7">
-    <p class="ptitle">Dashboard ⑦ Pick per device — within size and time limits</p>
+    <p class="ptitle">ダッシュボード ⑦ 機器ごとに選ぶ — 大きさ・時間の上限の中で</p>
     <div class="ctrl"><div class="group"><span class="glabel">Device</span><button class="bt" data-dev="0">X1 スマートウォッチ</button><button class="bt" data-dev="1" aria-pressed="true">X2 スマホアプリ</button><button class="bt" data-dev="2">X3 ノートPC</button></div></div>
-    <div class="cwrap"><canvas id="c7" width="980" height="360" class="wide" aria-label="Six candidates plotted with size on the horizontal axis and accuracy on the vertical, plus the device's size limit line"></canvas></div>
+    <div class="cwrap"><canvas id="c7" width="980" height="360" class="wide" aria-label="横軸が大きさ、縦軸が正解率の候補六つと、機器の大きさの上限線"></canvas></div>
     <div class="kpis">
       <div class="kpi g"><b id="k7a">-</b><span>Chosen candidate</span></div>
-      <div class="kpi i"><b id="k7b">-</b><span>Its size · processing time</span></div>
+      <div class="kpi i"><b id="k7b">-</b><span>その大きさ・処理時間</span></div>
       <div class="kpi a"><b id="k7c">-</b><span>Its accuracy</span></div>
-      <div class="kpi r"><b id="k7d">-</b><span>Candidates dropped for exceeding limits</span></div>
+      <div class="kpi r"><b id="k7d">-</b><span>上限を超えて外れた候補</span></div>
     </div>
     <div class="insight" id="i7" aria-live="polite"></div>
   </div>
@@ -996,44 +997,44 @@ details.crowd summary{cursor:pointer;color:var(--info);font-weight:700;font-size
   <div class="explain">
     <h4>解説</h4>
     <ol>
-      <li>The X3 laptop can fit every candidate, including the original. If accuracy is the same, the smaller one is picked, so pruning + 8-bit comes out on top. Even a roomy device gets faster and uses less power when the model is smaller. On the X2 phone (120MB, 60ms), the 8-bit and 4-bit candidates that fit in size but take too long get dropped.</li>
-      <li>For the X1 watch (40MB, 20ms), pruning + 8-bit (20MB, 10ms) fits and keeps accuracy. The 8-bit-only version (100MB) doesn't fit at all.</li>
-      <li>We assumed processing time scales with the multiplication count. In reality it depends a lot on whether the chip supports skipping zeros and 8-bit computation.</li>
+      <li>X3 のノートPCには元のモデルまで全部入ります。それでも正解率が同じなら小さい方を選ぶので、枝刈り＋8ビットが選ばれます。余裕のある機器でも、小さい方が速く、電気も少なくて済みます。X2 のスマホ（120MB、60ms）では、大きさは合っても時間がかかる 8 ビット・4 ビットの候補が外れます。</li>
+      <li>X1 の時計（40MB、20ms）には枝刈り＋8ビット（20MB、10ms）が入り、正解率をそのまま守ります。大きさだけ減らした 8 ビット（100MB）は、そもそも入りません。</li>
+      <li>処理時間は掛け算の数に比例すると単純に見ました。実際はチップが 0 のスキップや 8 ビット計算に対応しているかどうかで、大きく変わります。</li>
     </ol>
   </div>
-  <div class="lim"><b>Limit of this step</b> — we measured accuracy on a clean test set. Do the shrunken models hold up against the noise and attacks from Chapter 4?</div>
-  <div class="interp"><b>Interpretation sentence</b> — when ordering AI for a device, state the limits first, like "the most accurate model within N MB and M ms", and the supplier can pick the right compression combination.</div>
+  <div class="lim"><b>この段階の限界</b> — 正解率はきれいなテストで測ってきました。4 章で見たノイズや攻撃の前でも、削ったモデルは持ちこたえるでしょうか？</div>
+  <div class="interp"><b>解釈の一文</b> — 機器用の AI を発注するときは、「メモリ何 MB、応答何 ms 以内で最も正確なもの」のように上限を先に書いて渡せば、提供側が適切な圧縮の組み合わせを選べます。</div>
   <div class="quiz" data-quiz="q7"></div>
 </section>
 
 <!-- ===================== 단계 ⑧ ===================== -->
 <section class="level" id="s8" aria-labelledby="h-s8">
-  <div class="lvhead"><div class="hex">8</div><h2 id="h-s8">Does shrinking make it weaker? Re-running the noise and attacks from Chapter 4</h2></div>
-  <div class="tags"><span class="tag nn">Method: test each shrunken model on clean, noisy, and attacked inputs</span><span class="tag fly">Everyday: checking the house after moving in</span><span class="tag src">Continuing Chapter 4 ① and ⑤</span></div>
+  <div class="lvhead"><div class="hex">8</div><h2 id="h-s8">削ると弱くなるのか — 4 章のノイズと攻撃をもう一度かける</h2></div>
+  <div class="tags"><span class="tag nn">方法：削ったモデルごとにきれい・ノイズ・攻撃のテスト</span><span class="tag fly">日常：引っ越し後の家の点検</span><span class="tag src">4 章 ①・⑤ の続き</span></div>
 
-  <div class="say situ" data-who="doc"><img class="who" data-who="doc" data-mood="front" alt="" aria-hidden="true"><div><b class="name">博士</b><p>The compressed models kept 97.8% on the clean test. What happens if we apply the Chapter 4 noise (strength 0.35) and adversarial perturbation (ε 0.05)?</p></div></div>
+  <div class="say situ" data-who="doc"><img class="who" data-who="doc" data-mood="front" alt="" aria-hidden="true"><div><b class="name">博士</b><p>きれいなテストで 97.8% を守った圧縮モデルたち。4 章のノイズ（強さ 0.35）と敵対的改ざん（ε 0.05）をかけると、どうなるでしょうか？</p></div></div>
 
-  <p>A shrunken model may look the same on the clean test but behave differently under other conditions. We run the two Chapter 4 tests again on the six candidates. The results don't go in one direction: some shrinking makes it weaker against noise, while some makes it hold up better against attacks. So even after shrinking, you have to rerun the same tests.</p>
+  <p>削ったモデルは、きれいなテストでは元と同じに見えても、別の条件では違うことがあります。六つの候補に 4 章の二つのテストを再びかけます。結果は一方向にだけ動きません。ある削り方はノイズに弱くなり、別の削り方はむしろ攻撃に揺らぎにくくなります。だから、削った後も同じテストをかけ直す必要があります。</p>
 
   <div class="pair">
-    <div class="an"><h4>日常でいえば</h4><p>It's like checking the house after moving into a smaller place, not just on sunny days but also to see whether it leaks when it rains.</p></div>
-    <div class="nn"><h4>AIでは</h4><p>When you compress a model, you re-measure not only clean accuracy but also performance against corruption, attacks, and rare cases. Compression can sometimes lower performance for specific groups or specific situations.</p></div>
+    <div class="an"><h4>日常でいえば</h4><p>引っ越し荷物を減らして新居に入ったあと、晴れの日だけでなく雨の日に雨漏りしないかも点検するのと同じです。</p></div>
+    <div class="nn"><h4>AIでは</h4><p>モデルを圧縮したら、きれいな正解率だけでなく、損傷・攻撃・まれな場合への性能も測り直します。圧縮によって、特定の集団や特定の場合だけ性能が落ちることもあります。</p></div>
   </div>
 
   <div class="talkrow" aria-label="段階の会話">
-    <div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" alt="" aria-hidden="true"><div><b class="name">博士</b><p>Does the 90% pruned (retrained) model get weaker or stronger than the original?</p></div></div>
-    <div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="sigh" alt="" aria-hidden="true"><div><b class="name">アバボット</b><p>You cut out 90%, so it's obviously weaker across the board.</p></div></div>
-    <div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="point" alt="" aria-hidden="true"><div><b class="name">ショウジョウバエ研究員</b><p>Look at the red bars (attack). It might be the opposite of what you expect.</p></div></div>
+    <div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" alt="" aria-hidden="true"><div><b class="name">博士</b><p>枝刈り 90%（再学習）のモデルは、元より弱くなったでしょうか、それとも強くなったでしょうか？</p></div></div>
+    <div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="sigh" alt="" aria-hidden="true"><div><b class="name">アバボット</b><p>90% も切ったんだから、全部弱くなったに決まってる。</p></div></div>
+    <div class="say" data-who="fly"><img class="who" data-who="fly" data-mood="point" alt="" aria-hidden="true"><div><b class="name">ショウジョウバエ研究員</b><p>赤い棒（攻撃）を見て。予想とは逆だと思うよ。</p></div></div>
   </div>
 
   <div class="panel" id="p8">
-    <p class="ptitle">Dashboard ⑧ Checking the shrunken models — three tests</p>
-    <div class="ctrl"><div class="group"><span class="glabel">Test to highlight</span><button class="bt" data-tt="0" aria-pressed="true">きれいな絵</button><button class="bt" data-tt="1">偶然のノイズ0.35</button><button class="bt" data-tt="2">敵対的な改ざん ε 0.05</button></div></div>
-    <div class="cwrap"><canvas id="c8" width="980" height="340" class="wide" aria-label="Bars of the three-test accuracy for the six candidates"></canvas></div>
+    <p class="ptitle">ダッシュボード ⑧ 削ったモデルの点検 — 三つのテスト</p>
+    <div class="ctrl"><div class="group"><span class="glabel">強調するテスト</span><button class="bt" data-tt="0" aria-pressed="true">きれいな絵</button><button class="bt" data-tt="1">偶然のノイズ0.35</button><button class="bt" data-tt="2">敵対的な改ざん ε 0.05</button></div></div>
+    <div class="cwrap"><canvas id="c8" width="980" height="340" class="wide" aria-label="候補六つの三つのテストの正解率の棒"></canvas></div>
     <div class="kpis">
-      <div class="kpi g"><b id="k8a">-</b><span>Original model (this test)</span></div>
-      <div class="kpi r"><b id="k8b">-</b><span>Most weakened candidate</span></div>
-      <div class="kpi a"><b id="k8c">-</b><span>Most strengthened candidate</span></div>
+      <div class="kpi g"><b id="k8a">-</b><span>元のモデル（このテスト）</span></div>
+      <div class="kpi r"><b id="k8b">-</b><span>最も弱くなった候補</span></div>
+      <div class="kpi a"><b id="k8c">-</b><span>最も強くなった候補</span></div>
       <div class="kpi i"><b>6 × 3</b><span>candidates × tests</span></div>
     </div>
     <div class="insight" id="i8" aria-live="polite"></div>
@@ -1042,58 +1043,58 @@ details.crowd summary{cursor:pointer;color:var(--info);font-weight:700;font-size
   <div class="explain">
     <h4>解説</h4>
     <ol>
-      <li>The 8-bit and 4-bit quantized versions are nearly identical to the original on all three tests.</li>
-      <li>Pruning 90% (retrained) gets weaker against random noise (63% → 56%) but actually gets stronger against adversarial perturbation (42% → 77%). With fewer remaining weights, the "ε × Σ|w|" term from Chapter 4 ⑤ became smaller.</li>
-      <li>The small student (8-bit) became the weakest against attacks (42% → 28%). A row average groups eight pixels with the same weight, so every pixel adds a little toward the attack direction. Results differ from model to model, so you always have to re-measure after shrinking.</li>
+      <li>8 ビット・4 ビットの量子化は、三つのテストすべてで元とほぼ同じです。</li>
+      <li>枝刈り 90%（再学習）は偶然のノイズには弱くなりますが（63% → 56%）、敵対的改ざんにはむしろ強くなります（42% → 77%）。残った重みが少ないため、4 章 ⑤ の「ε × Σ|w|」が小さくなったからです。</li>
+      <li>小さな生徒（8 ビット）は攻撃に最も弱くなりました（42% → 28%）。一つの平均がピクセル八つを同じ重さでまとめ、すべてのピクセルが攻撃の方向に少しずつ加担してしまうためと思われます。こうした結果はモデルごとに違うので、削った後は必ず測り直します。</li>
     </ol>
   </div>
-  <div class="lim"><b>Limit of this step</b> — so far we've looked at an explanatory model. Chapter 6 wraps up with a hands-on dashboard where you can play with everything we've learned.</div>
-  <div class="interp"><b>Interpretation sentence</b> — when receiving a compressed model, don't just take the clean accuracy; get the results of the same noise and attack tests as the original and compare them.</div>
+  <div class="lim"><b>この段階の限界</b> — ここまでは説明用のモデルとして見てきました。6 章では、これまで学んだことを自分で操作してみる体験ダッシュボードでまとめます。</div>
+  <div class="interp"><b>解釈の一文</b> — 圧縮モデルを受け取るときは、きれいな正解率だけを受け取らず、元のモデルと同じノイズ・攻撃のテストの結果もあわせて受け取り、比べます。</div>
   <div class="quiz" data-quiz="q8"></div>
 </section>
 
 <aside class="checkpt" id="chk3" aria-label="インターンのシアの確認">
-  <div class="say" data-who="sia"><img class="who" data-who="sia" data-mood="proud" alt="" aria-hidden="true"><div><b class="name">インターンのシア · 確認しました</b><p><b>So far:</b> we've gone through all eight steps. Measure size by multiplication, shrink by stacking quantization, pruning, distillation, and light structures, choose within device limits, and then rerun the noise and attack tests.</p><p><b>Next:</b> with the same size budget, we pit "cut hard in one go" against "several methods in small steps" in a head-to-head match.</p></div></div>
+  <div class="say" data-who="sia"><img class="who" data-who="sia" data-mood="proud" alt="" aria-hidden="true"><div><b class="name">インターンのシア · 確認しました</b><p><b>ここまで：</b>八つの段階をすべて通りました。大きさは掛け算で測り、量子化・枝刈り・蒸留・軽い構造を重ねて減らし、機器の上限の中で選んだ後、ノイズ・攻撃のテストをかけ直します。</p><p><b>次へ：</b>同じ大きさの予算で「一度に大きく切る」と「複数の方法を少しずつ」を、対決で競わせます。</p></div></div>
 </aside>
 
 <!-- ===================== 대결 ===================== -->
 <section class="level" id="duel" aria-labelledby="h-duel">
-  <h2 id="h-duel">Head-to-head — cut hard in one go vs several methods in small steps</h2>
+  <h2 id="h-duel">対決 — 一度に大きく切る vs 少しずつ複数の方法</h2>
   <div class="duel">
     <div class="duelhead">
-      <div><img data-who="fly" data-mood="point" data-large="1" alt="" class="flipme"><div class="fl">Fruit fly researcher</div></div>
+      <div><img data-who="fly" data-mood="point" data-large="1" alt="" class="flipme"><div class="fl">ショウジョウバエ研究員</div></div>
       <div class="vs">VS</div>
       <div><img data-who="robo" data-mood="coin" data-large="1" alt=""><div class="rb">Abacus bot</div></div>
     </div>
     <p style="margin-top:10px"><b>ルール:</b> 4章の画像判定機（重み195個 × 32ビット = 6,240ビット）を、元の8分の1の780ビット以内に収めます。位置の記録は両方とも同じと見て数えません。テストは4章と同じく三回（きれいな画像、偶然のノイズ0.35、敵対的な改変ε 0.05）行い、平均で勝敗を決めます。</p>
     <div class="choice">
-      <div class="card f"><b style="color:var(--c-fly)">Fruit-fly researcher's choice — 50% pruning + retraining + 4-bit</b><p>96 remaining × 4 bits = 384 bits. "Small steps several times, up to the point where there's no loss."</p></div>
-      <div class="card r"><b style="color:var(--c-robo)">Abacus bot's choice — 90% pruning, no retraining</b><p>20 remaining × 32 bits = 640 bits. "Cut hard in one go and you're done!"</p></div>
+      <div class="card f"><b style="color:var(--c-fly)">ショウジョウバエ研究員の選択 — 50% 枝刈り＋再学習＋4 ビット</b><p>残った 96 個 × 4 ビット = 384 ビット。「少しずつ何度も、損失のない線まで。」</p></div>
+      <div class="card r"><b style="color:var(--c-robo)">アバボットの選択 — 90% 枝刈り、再学習なし</b><p>残った 20 個 × 32 ビット = 640 ビット。「一度に大きく切れば終わり！」</p></div>
     </div>
-    <div class="ctrl"><button class="bt primary" id="duelrun">Start the match</button><span class="glabel">Sia and Moa judge. Results are computed right on the page (fixed seed).</span></div>
+    <div class="ctrl"><button class="bt primary" id="duelrun">対決開始</button><span class="glabel">シアとモアが審判をします。結果はページの中ですぐ計算します（シード固定）。</span></div>
     <div class="bars">
-      <div class="bar f"><div>Fruit fly researcher <b id="dfv">-</b></div><div class="track"><div class="fill" id="dff"></div></div></div>
+      <div class="bar f"><div>ショウジョウバエ研究員 <b id="dfv">-</b></div><div class="track"><div class="fill" id="dff"></div></div></div>
       <div class="bar r"><div>Abacus bot <b id="drv">-</b></div><div class="track"><div class="fill" id="drf"></div></div></div>
     </div>
-    <div class="tw"><table class="tb restbl" id="dueltbl"><thead><tr><th>Test</th><th>Fruit-fly researcher (384 bits)</th><th>Abacus bot (640 bits)</th></tr></thead><tbody><tr><td colspan="3">Press "Start the match."</td></tr></tbody></table></div>
+    <div class="tw"><table class="tb restbl" id="dueltbl"><thead><tr><th>Test</th><th>ショウジョウバエ研究員（384 ビット）</th><th>アバボット（640 ビット）</th></tr></thead><tbody><tr><td colspan="3">「対決開始」を押してください。</td></tr></tbody></table></div>
     <div class="verdict" id="verdict" aria-live="polite"></div>
     <div class="extra"><img data-who="sia" data-mood="signal" alt="" aria-hidden="true"> Judge Sia · <img data-who="moa" data-mood="cheer" alt="" aria-hidden="true"> Judge Mo</div>
-    <details class="crowd"><summary>View the stands</summary>
+    <details class="crowd"><summary>観客席を見る</summary>
       <div class="crowdrow" aria-label="Stands">
         <div class="seat"><img data-who="x1" data-mood="e13" alt="" aria-hidden="true"><span id="x1say">(…)</span></div>
         <div class="seat"><img data-who="x2" data-mood="e13" alt="" aria-hidden="true"><span id="x2say">(…)</span></div>
         <div class="seat"><img data-who="x3" data-mood="e13" alt="" aria-hidden="true"><span id="x3say">(…)</span></div>
       </div>
-      <p class="muted" style="margin:6px 0 0;font-size:14px">The three people who brought devices in ⑦ have returned to the audience.</p>
+      <p class="muted" style="margin:6px 0 0;font-size:14px">⑦で機器を持って出てきた三人が、観客席に戻ってきました。</p>
     </details>
   </div>
 </section>
 
 <!-- ===================== AI 판단 코너 ===================== -->
 <section class="level" id="aicheck" aria-labelledby="h-ai">
-  <h2 id="h-ai">AI judgment corner — is this summary right?</h2>
+  <h2 id="h-ai">AIの判断コーナー — この要約、正しいかな？</h2>
   <div class="aicheck">
-    <div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="chart" alt="" aria-hidden="true"><div><b class="name">アバボット</b><p>I asked an AI to summarize "model compression" in five cards. Can I use them as they are?</p></div></div>
+    <div class="say" data-who="robo"><img class="who" data-who="robo" data-mood="chart" alt="" aria-hidden="true"><div><b class="name">アバボット</b><p>AI に「モデルの軽量化」をまとめてもらったんだけど、カード五枚、そのまま使っていい？</p></div></div>
     <div class="say" data-who="doc"><img class="who" data-who="doc" data-mood="think" alt="" aria-hidden="true"><div><b class="name">博士</b><p>一枚ずつ確かめましょう。</p></div></div>
     <div id="claims"></div>
   </div>
@@ -1101,15 +1102,15 @@ details.crowd summary{cursor:pointer;color:var(--info);font-weight:700;font-size
 
 <!-- ===================== 정리 ===================== -->
 <section class="level" id="summary" aria-labelledby="h-sum">
-  <h2 id="h-sum">Summary — on one card</h2>
+  <h2 id="h-sum">まとめ — 一枚で</h2>
   <div class="tw"><table class="tb">
     <thead><tr><th>Step</th><th>減らすこと</th><th>Core calculations</th><th>このページの結果（説明用）</th></tr></thead>
     <tbody>
-      <tr><td>① サイズ計算</td><td>—</td><td>Number of weights × bits ÷ 8</td><td>70億個: 32ビット 28GB → 4ビット 3.5GB</td></tr>
-      <tr><td>② 量子化</td><td>Bit</td><td>Step size = range ÷ (2ᵇ − 1)</td><td>8-bit keeps 97.8%, 2-bit drops to 70%</td></tr>
-      <tr><td>③ 枝刈り</td><td>Count</td><td>Remaining = total × (1 − fraction)</td><td>90%: 72% as-is, 98% with retraining</td></tr>
-      <tr><td>④ 圧縮3段階</td><td>Count + bits + storage</td><td>Product of factors</td><td>6,240 → about 220 bits (about 28×), accuracy unchanged</td></tr>
-      <tr><td>⑤ 知識蒸留</td><td>Model size</td><td>Probabilities softened by temperature</td><td>学生（4分の1）83%→94%</td></tr>
+      <tr><td>① サイズ計算</td><td>—</td><td>重みの数 × ビット ÷ 8</td><td>70億個: 32ビット 28GB → 4ビット 3.5GB</td></tr>
+      <tr><td>② 量子化</td><td>Bit</td><td>間隔 = 範囲 ÷ (2ᵇ − 1)</td><td>8 ビット 97.8% そのまま、2 ビット 70%</td></tr>
+      <tr><td>③ 枝刈り</td><td>Count</td><td>残る量 = 全体 × (1 − 割合)</td><td>90%：そのまま 72%、再学習 98%</td></tr>
+      <tr><td>④ 圧縮3段階</td><td>個数 + ビット + 保存</td><td>倍数の積</td><td>6,240 → 約 220 ビット（約 28 倍）、正解率そのまま</td></tr>
+      <tr><td>⑤ 知識蒸留</td><td>Model size</td><td>温度でならした確率</td><td>学生（4分の1）83%→94%</td></tr>
       <tr><td>⑥ 軽い構造</td><td>計算の仕方</td><td>1/N + 1/k²</td><td>3×3・256枚で約8.7倍</td></tr>
       <tr><td>⑦ 予算の中で</td><td>—</td><td>上限内の最高精度</td><td>時計には枝刈り＋8ビット</td></tr>
       <tr><td>⑧ 減らすと弱くなるか</td><td>—</td><td>三つの試験をもう一度かける</td><td>枝刈り90%：ノイズ63→56%、攻撃42→77%・学生：攻撃28%</td></tr>
@@ -1118,7 +1119,7 @@ details.crowd summary{cursor:pointer;color:var(--info);font-weight:700;font-size
   <div class="steps" style="margin-top:14px">
     <div class="card"><h3>Term mapping</h3><p>量子化＝数字をより粗く表す・枝刈り＝小さい数字を消す・知識蒸留＝大きいモデルの答えで小さいモデルを教える・分離畳み込み＝形を見ることとチャンネル混合を分ける</p></div>
     <div class="card"><h3>Key takeaway</h3><p>一度に強く削らず、<b>損失のない線まで複数の方法を重ねる。</b>そして削ったあとは試験をかけ直す。</p></div>
-    <div class="card"><h3>Limits of the analogy</h3><p>このページの判定器は単純なので多く削っても持ちこたえました。大きなモデルは層ごとに敏感さが違うため、同じ割合で削ると損失が大きくなることがあります。</p></div>
+    <div class="card"><h3>たとえの限界</h3><p>このページの判定器は単純なので多く削っても持ちこたえました。大きなモデルは層ごとに敏感さが違うため、同じ割合で削ると損失が大きくなることがあります。</p></div>
   </div>
 </section>
 
@@ -1139,12 +1140,12 @@ details.crowd summary{cursor:pointer;color:var(--info);font-weight:700;font-size
 <!-- lab-kg:body -->
 <section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
 <h2>知識索引 — このページで探す</h2>
-<p class="kgx-sub">Everything on this page's concepts, methods, biological correspondences, claims and open questions in one place. Search, tap an entry to see its neighbors, and use "Go to explanation" to return to the text.</p>
+<p class="kgx-sub">このページに出てきた概念・方法・生物の対応・主張・未解決の問いを一か所にまとめた。検索し、項目を押して隣の関係を見て、「説明を見に行く」で本文に戻る。</p>
 <div id="kg-mount"></div>
 </div></section>
 <section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
 <h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
-<p class="kgx-sub">Download the knowledge index with sources as a file. Used for Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV), and merging multiple pages (kg.json).</p>
+<p class="kgx-sub">知識索引を出典付きでファイルとしてダウンロードする。Zotero（BibTeX・RIS）、Protégé（Turtle）、Neo4j・Gephi（CSV）、複数ページの統合（kg.json）に使う。</p>
 <div id="export-mount"></div>
 </div></section>
 <script type="application/json" id="kg-raw">{"version": "1.0", "page": "data_to_numbers_05", "nodes": [{"id": "lab:concept/model-size", "type": "Concept", "label": {"ko": "모델 크기 = 가중치 수 × 비트", "en": "Model size", "ja": "モデルサイズ＝重みの数×ビット数"}, "page": "data_to_numbers_05", "anchor": "#s1", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "family": "efficiency", "match": [], "domain": ["data", "ai"], "definition": {"ko": "크기(바이트) = 가중치 수 × 비트 ÷ 8", "ja": "サイズ（バイト）＝重みの数×ビット数÷8"}}, {"id": "lab:method/quantization", "type": "Method", "label": {"ko": "양자화", "en": "Quantization", "ja": "Quantization"}, "page": "data_to_numbers_05", "anchor": "#s2", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "family": "efficiency", "match": [], "domain": ["data", "ai"], "definition": {"ko": "가중치를 2ᵇ개 눈금 중 가장 가까운 값으로", "ja": "重みを2ᵇ個の目盛りのうち最も近い値へ"}}, {"id": "lab:method/pruning", "type": "Method", "label": {"ko": "가지치기", "en": "Pruning", "ja": "枝刈り"}, "page": "data_to_numbers_05", "anchor": "#s3", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "family": "efficiency", "match": [], "domain": ["data", "ai"], "definition": {"ko": "절댓값이 작은 가중치부터 0으로", "ja": "絶対値の小さい重みから0へ"}}, {"id": "lab:method/retrain-after-pruning", "type": "Method", "label": {"ko": "가지치기 뒤 다시 학습", "en": "Fine-tuning after pruning", "ja": "枝刈りのあとで再学習"}, "page": "data_to_numbers_05", "anchor": "#s3", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "family": "efficiency", "match": [], "domain": ["data", "ai"]}, {"id": "lab:method/huffman-coding", "type": "Method", "label": {"ko": "허프만 부호", "en": "Huffman coding", "ja": "ハフマン符号"}, "page": "data_to_numbers_05", "anchor": "#s4", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "family": "efficiency", "match": [], "domain": ["data", "ai"]}, {"id": "lab:method/deep-compression", "type": "Method", "label": {"ko": "압축 3단계 (가지치기·양자화·허프만)", "en": "Deep Compression pipeline", "ja": "圧縮3段階（枝刈り・量子化・ハフマン）"}, "page": "data_to_numbers_05", "anchor": "#s4", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "family": "efficiency", "match": [], "domain": ["data", "ai"]}, {"id": "lab:method/knowledge-distillation", "type": "Method", "label": {"ko": "지식 증류", "en": "Knowledge distillation", "ja": "知識蒸留"}, "page": "data_to_numbers_05", "anchor": "#s5", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "family": "efficiency", "match": [], "domain": ["data", "ai"], "definition": {"ko": "선생님 모델의 확률(온도 T)로 학생 모델 학습", "ja": "先生モデルの確率（温度T）で生徒モデルを学習"}}, {"id": "lab:concept/temperature", "type": "Concept", "label": {"ko": "온도 T (확률 펴기)", "en": "Softmax temperature", "ja": "温度T（確率を広げる）"}, "page": "data_to_numbers_05", "anchor": "#s5", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "family": "efficiency", "match": [], "domain": ["data", "ai"]}, {"id": "lab:method/depthwise-separable", "type": "Method", "label": {"ko": "깊이별 분리 합성곱", "en": "Depthwise separable convolution", "ja": "深さ別分離畳み込み"}, "page": "data_to_numbers_05", "anchor": "#s6", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "family": "vision", "match": [], "domain": ["data", "ai"], "definition": {"ko": "계산 비율 = 1/N + 1/k²", "ja": "計算の割合＝1/N＋1/k²"}}, {"id": "lab:concept/deployment-budget", "type": "Concept", "label": {"ko": "기기별 크기·시간 한도", "en": "Deployment budget", "ja": "機器ごとのサイズ・時間の上限"}, "page": "data_to_numbers_05", "anchor": "#s7", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "family": "efficiency", "match": [], "domain": ["data", "ai"]}, {"id": "lab:concept/compression-robustness", "type": "Concept", "label": {"ko": "줄인 모델의 강건성 변화", "en": "Robustness after compression", "ja": "小さくしたモデルの頑健性の変化"}, "page": "data_to_numbers_05", "anchor": "#s8", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "family": "robustness", "match": [], "domain": ["data", "ai"]}, {"id": "lab:limitation/low-bit-collapse", "type": "Limitation", "label": {"ko": "눈금이 너무 적으면(2비트) 가중치가 뭉개진다", "en": "Too few levels collapse weights", "ja": "目盛りが少なすぎる（2ビット）と重みがつぶれる"}, "page": "data_to_numbers_05", "anchor": "#s2", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "family": "ml-basics", "match": [], "domain": ["data", "ai"]}, {"id": "lab:limitation/prune-without-retrain", "type": "Limitation", "label": {"ko": "다시 학습 없이 크게 지우면 정확도가 무너진다", "en": "Pruning without retraining fails", "ja": "再学習なしに大きく消すと精度が崩れる"}, "page": "data_to_numbers_05", "anchor": "#s3", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "family": "ml-basics", "match": [], "domain": ["data", "ai"]}, {"id": "lab:limitation/index-overhead", "type": "Limitation", "label": {"ko": "남은 가중치의 위치 표시가 따로 든다", "en": "Sparse index overhead", "ja": "残った重みの位置表示が別に必要になる"}, "page": "data_to_numbers_05", "anchor": "#s3", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "family": "ml-basics", "match": [], "domain": ["data", "ai"]}, {"id": "lab:limitation/student-ceiling", "type": "Limitation", "label": {"ko": "학생은 구조의 한계 때문에 선생님을 넘기 어렵다", "en": "Student capacity ceiling", "ja": "生徒は構造の限界があり先生を超えにくい"}, "page": "data_to_numbers_05", "anchor": "#s5", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "family": "ml-basics", "match": [], "domain": ["data", "ai"]}, {"id": "lab:limitation/separable-limit", "type": "Limitation", "label": {"ko": "분리 합성곱의 절약은 k²배를 넘지 못한다", "en": "Saving bounded by k²", "ja": "分離畳み込みの節約はk²倍を超えられない"}, "page": "data_to_numbers_05", "anchor": "#s6", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "family": "ml-basics", "match": [], "domain": ["data", "ai"]}, {"id": "lab:limitation/hardware-dependence", "type": "Limitation", "label": {"ko": "실제 속도는 칩이 0 건너뛰기·정수 계산을 지원하는지에 달렸다", "en": "Speed depends on hardware support", "ja": "実際の速さはチップが0スキップ・整数計算に対応しているかによる"}, "page": "data_to_numbers_05", "anchor": "#s7", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "family": "ml-basics", "match": [], "domain": ["data", "ai"]}, {"id": "lab:claim/dc-35x", "type": "Claim", "label": {"ko": "AlexNet 240MB → 6.9MB, VGG-16 552MB → 11.3MB, 정확도 손실 없음", "en": "35× and 49× compression", "ja": "AlexNet 240MB→6.9MB、VGG-16 552MB→11.3MB、精度損失なし"}, "page": "data_to_numbers_05", "anchor": "#s4", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "family": "ml-basics", "match": [], "domain": ["data", "ai"], "source": [{"ref": "han2016deep", "loc": ""}]}, {"id": "lab:claim/dc-5bit", "type": "Claim", "label": {"ko": "연결 하나를 32비트에서 5비트로", "en": "32 to 5 bits per connection", "ja": "接続1つを32ビットから5ビットへ"}, "page": "data_to_numbers_05", "anchor": "#s4", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "family": "ml-basics", "match": [], "domain": ["data", "ai"], "source": [{"ref": "han2016deep", "loc": ""}]}, {"id": "lab:claim/int8-4x", "type": "Claim", "label": {"ko": "8비트 정수 계산으로 메모리 약 4분의 1, 휴대폰 CPU에서 빠르게", "en": "INT8 inference", "ja": "8ビット整数計算でメモリ約4分の1、スマホのCPUで速く"}, "page": "data_to_numbers_05", "anchor": "#s2", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "family": "ml-basics", "match": [], "domain": ["data", "ai"], "source": [{"ref": "jacob2018quantization", "loc": ""}]}, {"id": "lab:claim/distill-soft", "type": "Claim", "label": {"ko": "선생님의 부드러운 확률에 닮은 정도 정보가 담긴다", "en": "Soft targets carry dark knowledge", "ja": "先生の柔らかい確率に似た度合いの情報が含まれる"}, "page": "data_to_numbers_05", "anchor": "#s5", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "family": "ml-basics", "match": [], "domain": ["data", "ai"], "source": [{"ref": "hinton2015distilling", "loc": ""}]}, {"id": "lab:claim/mobilenet-8-9x", "type": "Claim", "label": {"ko": "3×3 분리 합성곱은 계산량을 8~9배 줄인다", "en": "8–9× less computation", "ja": "3×3の分離畳み込みは計算量を8〜9倍減らす"}, "page": "data_to_numbers_05", "anchor": "#s6", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "family": "ml-basics", "match": [], "domain": ["data", "ai"], "source": [{"ref": "howard2017mobilenets", "loc": ""}]}, {"id": "lab:simulation/size", "type": "Simulation", "label": {"ko": "대시보드 ① 모델 크기 계산기", "en": "size", "ja": "ダッシュボード① モデルサイズ計算機"}, "page": "data_to_numbers_05", "anchor": "#p1", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "family": "ml-basics", "match": [], "domain": ["data", "ai"]}, {"id": "lab:simulation/quant", "type": "Simulation", "label": {"ko": "대시보드 ② 양자화", "en": "quant", "ja": "ダッシュボード② 量子化"}, "page": "data_to_numbers_05", "anchor": "#p2", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "family": "ml-basics", "match": [], "domain": ["data", "ai"]}, {"id": "lab:simulation/prune", "type": "Simulation", "label": {"ko": "대시보드 ③ 가지치기", "en": "prune", "ja": "ダッシュボード③ 枝刈り"}, "page": "data_to_numbers_05", "anchor": "#p3", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "family": "ml-basics", "match": [], "domain": ["data", "ai"]}, {"id": "lab:simulation/pipe", "type": "Simulation", "label": {"ko": "대시보드 ④ 압축 3단계", "en": "pipe", "ja": "ダッシュボード④ 圧縮3段階"}, "page": "data_to_numbers_05", "anchor": "#p4", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "family": "ml-basics", "match": [], "domain": ["data", "ai"]}, {"id": "lab:simulation/distill", "type": "Simulation", "label": {"ko": "대시보드 ⑤ 지식 증류", "en": "distill", "ja": "ダッシュボード⑤ 知識蒸留"}, "page": "data_to_numbers_05", "anchor": "#p5", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "family": "ml-basics", "match": [], "domain": ["data", "ai"]}, {"id": "lab:simulation/conv", "type": "Simulation", "label": {"ko": "대시보드 ⑥ 합성곱 계산량", "en": "conv", "ja": "ダッシュボード⑥ 畳み込みの計算量"}, "page": "data_to_numbers_05", "anchor": "#p6", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "family": "ml-basics", "match": [], "domain": ["data", "ai"]}, {"id": "lab:simulation/budget", "type": "Simulation", "label": {"ko": "대시보드 ⑦ 기기별 고르기", "en": "budget", "ja": "ダッシュボード⑦ 機器別の選び方"}, "page": "data_to_numbers_05", "anchor": "#p7", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "family": "ml-basics", "match": [], "domain": ["data", "ai"]}, {"id": "lab:simulation/robust", "type": "Simulation", "label": {"ko": "대시보드 ⑧ 줄인 모델 점검", "en": "robust", "ja": "ダッシュボード⑧ 小さくしたモデルの点検"}, "page": "data_to_numbers_05", "anchor": "#p8", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "family": "ml-basics", "match": [], "domain": ["data", "ai"]}, {"id": "lab:simulation/duel", "type": "Simulation", "label": {"ko": "대결: 한 번에 자르기 vs 여러 방법", "en": "duel", "ja": "対決：一度に切る vs 複数の方法"}, "page": "data_to_numbers_05", "anchor": "#duel", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "family": "ml-basics", "match": [], "domain": ["data", "ai"]}, {"id": "lab:quiz/d2n5-s1-1", "type": "QuizItem", "label": {"ko": "s1 확인 퀴즈 1", "en": "Quiz", "ja": "s1 確認クイズ1"}, "page": "data_to_numbers_05", "anchor": "#s1", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "family": "ml-basics", "match": [], "domain": ["ai"]}, {"id": "lab:quiz/d2n5-s1-2", "type": "QuizItem", "label": {"ko": "s1 확인 퀴즈 2", "en": "Quiz", "ja": "s1 確認クイズ2"}, "page": "data_to_numbers_05", "anchor": "#s1", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "family": "ml-basics", "match": [], "domain": ["ai"]}, {"id": "lab:quiz/d2n5-s2-1", "type": "QuizItem", "label": {"ko": "s2 확인 퀴즈 1", "en": "Quiz", "ja": "s2 確認クイズ1"}, "page": "data_to_numbers_05", "anchor": "#s2", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "family": "ml-basics", "match": [], "domain": ["ai"]}, {"id": "lab:quiz/d2n5-s2-2", "type": "QuizItem", "label": {"ko": "s2 확인 퀴즈 2", "en": "Quiz", "ja": "s2 確認クイズ2"}, "page": "data_to_numbers_05", "anchor": "#s2", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "family": "ml-basics", "match": [], "domain": ["ai"]}, {"id": "lab:quiz/d2n5-s3-1", "type": "QuizItem", "label": {"ko": "s3 확인 퀴즈 1", "en": "Quiz", "ja": "s3 確認クイズ1"}, "page": "data_to_numbers_05", "anchor": "#s3", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "family": "ml-basics", "match": [], "domain": ["ai"]}, {"id": "lab:quiz/d2n5-s3-2", "type": "QuizItem", "label": {"ko": "s3 확인 퀴즈 2", "en": "Quiz", "ja": "s3 確認クイズ2"}, "page": "data_to_numbers_05", "anchor": "#s3", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "family": "ml-basics", "match": [], "domain": ["ai"]}, {"id": "lab:quiz/d2n5-s4-1", "type": "QuizItem", "label": {"ko": "s4 확인 퀴즈 1", "en": "Quiz", "ja": "s4 確認クイズ1"}, "page": "data_to_numbers_05", "anchor": "#s4", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "family": "ml-basics", "match": [], "domain": ["ai"]}, {"id": "lab:quiz/d2n5-s4-2", "type": "QuizItem", "label": {"ko": "s4 확인 퀴즈 2", "en": "Quiz", "ja": "s4 確認クイズ2"}, "page": "data_to_numbers_05", "anchor": "#s4", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "family": "ml-basics", "match": [], "domain": ["ai"]}, {"id": "lab:quiz/d2n5-s5-1", "type": "QuizItem", "label": {"ko": "s5 확인 퀴즈 1", "en": "Quiz", "ja": "s5 確認クイズ1"}, "page": "data_to_numbers_05", "anchor": "#s5", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "family": "ml-basics", "match": [], "domain": ["ai"]}, {"id": "lab:quiz/d2n5-s5-2", "type": "QuizItem", "label": {"ko": "s5 확인 퀴즈 2", "en": "Quiz", "ja": "s5 確認クイズ2"}, "page": "data_to_numbers_05", "anchor": "#s5", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "family": "ml-basics", "match": [], "domain": ["ai"]}, {"id": "lab:quiz/d2n5-s6-1", "type": "QuizItem", "label": {"ko": "s6 확인 퀴즈 1", "en": "Quiz", "ja": "s6 確認クイズ1"}, "page": "data_to_numbers_05", "anchor": "#s6", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "family": "ml-basics", "match": [], "domain": ["ai"]}, {"id": "lab:quiz/d2n5-s6-2", "type": "QuizItem", "label": {"ko": "s6 확인 퀴즈 2", "en": "Quiz", "ja": "s6 確認クイズ2"}, "page": "data_to_numbers_05", "anchor": "#s6", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "family": "ml-basics", "match": [], "domain": ["ai"]}, {"id": "lab:quiz/d2n5-s7-1", "type": "QuizItem", "label": {"ko": "s7 확인 퀴즈 1", "en": "Quiz", "ja": "s7 確認クイズ 1"}, "page": "data_to_numbers_05", "anchor": "#s7", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "family": "ml-basics", "match": [], "domain": ["ai"]}, {"id": "lab:quiz/d2n5-s7-2", "type": "QuizItem", "label": {"ko": "s7 확인 퀴즈 2", "en": "Quiz", "ja": "s7 確認クイズ 2"}, "page": "data_to_numbers_05", "anchor": "#s7", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "family": "ml-basics", "match": [], "domain": ["ai"]}, {"id": "lab:quiz/d2n5-s8-1", "type": "QuizItem", "label": {"ko": "s8 확인 퀴즈 1", "en": "Quiz", "ja": "s8 確認クイズ 1"}, "page": "data_to_numbers_05", "anchor": "#s8", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "family": "ml-basics", "match": [], "domain": ["ai"]}, {"id": "lab:quiz/d2n5-s8-2", "type": "QuizItem", "label": {"ko": "s8 확인 퀴즈 2", "en": "Quiz", "ja": "s8 確認クイズ 2"}, "page": "data_to_numbers_05", "anchor": "#s8", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "family": "ml-basics", "match": [], "domain": ["ai"]}, {"id": "lab:work/han2016deep", "type": "Work", "label": {"ko": "han2016deep", "en": "han2016deep"}, "page": "data_to_numbers_05", "anchor": "#export", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "family": "ml-basics", "match": [], "domain": ["ai"]}, {"id": "lab:work/jacob2018quantization", "type": "Work", "label": {"ko": "jacob2018quantization", "en": "jacob2018quantization"}, "page": "data_to_numbers_05", "anchor": "#export", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "family": "ml-basics", "match": [], "domain": ["ai"]}, {"id": "lab:work/hinton2015distilling", "type": "Work", "label": {"ko": "hinton2015distilling", "en": "hinton2015distilling"}, "page": "data_to_numbers_05", "anchor": "#export", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "family": "ml-basics", "match": [], "domain": ["ai"]}, {"id": "lab:work/howard2017mobilenets", "type": "Work", "label": {"ko": "howard2017mobilenets", "en": "howard2017mobilenets"}, "page": "data_to_numbers_05", "anchor": "#export", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "family": "ml-basics", "match": [], "domain": ["ai"]}, {"id": "lab:topic/audio-signal", "type": "Topic", "label": {"ko": "소리 신호의 수치화", "en": "Digitizing audio", "ja": "音信号の数値化"}, "page": "data_to_numbers_05", "anchor": "#kg", "domain": ["data"], "status": "known", "confidence": "high", "level": 1, "via": "rehang-2026-11-24"}], "edges": [{"s": "lab:quiz/d2n5-s1-1", "p": "lab:assesses", "o": "lab:concept/model-size", "anchor": "#s1", "confidence": "high"}, {"s": "lab:quiz/d2n5-s1-2", "p": "lab:assesses", "o": "lab:concept/model-size", "anchor": "#s1", "confidence": "high"}, {"s": "lab:quiz/d2n5-s2-1", "p": "lab:assesses", "o": "lab:method/quantization", "anchor": "#s2", "confidence": "high"}, {"s": "lab:quiz/d2n5-s2-2", "p": "lab:assesses", "o": "lab:method/quantization", "anchor": "#s2", "confidence": "high"}, {"s": "lab:quiz/d2n5-s3-1", "p": "lab:assesses", "o": "lab:method/pruning", "anchor": "#s3", "confidence": "high"}, {"s": "lab:quiz/d2n5-s3-2", "p": "lab:assesses", "o": "lab:method/pruning", "anchor": "#s3", "confidence": "high"}, {"s": "lab:quiz/d2n5-s4-1", "p": "lab:assesses", "o": "lab:method/deep-compression", "anchor": "#s4", "confidence": "high"}, {"s": "lab:quiz/d2n5-s4-2", "p": "lab:assesses", "o": "lab:method/deep-compression", "anchor": "#s4", "confidence": "high"}, {"s": "lab:quiz/d2n5-s5-1", "p": "lab:assesses", "o": "lab:method/knowledge-distillation", "anchor": "#s5", "confidence": "high"}, {"s": "lab:quiz/d2n5-s5-2", "p": "lab:assesses", "o": "lab:method/knowledge-distillation", "anchor": "#s5", "confidence": "high"}, {"s": "lab:quiz/d2n5-s6-1", "p": "lab:assesses", "o": "lab:method/depthwise-separable", "anchor": "#s6", "confidence": "high"}, {"s": "lab:quiz/d2n5-s6-2", "p": "lab:assesses", "o": "lab:method/depthwise-separable", "anchor": "#s6", "confidence": "high"}, {"s": "lab:quiz/d2n5-s7-1", "p": "lab:assesses", "o": "lab:concept/deployment-budget", "anchor": "#s7", "confidence": "high"}, {"s": "lab:quiz/d2n5-s7-2", "p": "lab:assesses", "o": "lab:concept/deployment-budget", "anchor": "#s7", "confidence": "high"}, {"s": "lab:quiz/d2n5-s8-1", "p": "lab:assesses", "o": "lab:concept/compression-robustness", "anchor": "#s8", "confidence": "high"}, {"s": "lab:quiz/d2n5-s8-2", "p": "lab:assesses", "o": "lab:concept/compression-robustness", "anchor": "#s8", "confidence": "high"}, {"s": "lab:concept/model-size", "p": "lab:prerequisiteOf", "o": "lab:method/quantization", "anchor": "#s2", "confidence": "high"}, {"s": "lab:method/pruning", "p": "lab:prerequisiteOf", "o": "lab:method/retrain-after-pruning", "anchor": "#s3", "confidence": "high"}, {"s": "lab:method/pruning", "p": "lab:partOf", "o": "lab:method/deep-compression", "anchor": "#s4", "confidence": "high"}, {"s": "lab:method/quantization", "p": "lab:partOf", "o": "lab:method/deep-compression", "anchor": "#s4", "confidence": "high"}, {"s": "lab:method/huffman-coding", "p": "lab:partOf", "o": "lab:method/deep-compression", "anchor": "#s4", "confidence": "high"}, {"s": "lab:concept/temperature", "p": "lab:partOf", "o": "lab:method/knowledge-distillation", "anchor": "#s5", "confidence": "high"}, {"s": "lab:concept/deployment-budget", "p": "lab:relatedTo", "o": "lab:method/deep-compression", "anchor": "#s7", "confidence": "high"}, {"s": "lab:concept/compression-robustness", "p": "lab:relatedTo", "o": "lab:method/pruning", "anchor": "#s8", "confidence": "high"}, {"s": "lab:method/quantization", "p": "lab:hasLimitation", "o": "lab:limitation/low-bit-collapse", "anchor": "#top", "confidence": "high"}, {"s": "lab:method/pruning", "p": "lab:hasLimitation", "o": "lab:limitation/prune-without-retrain", "anchor": "#top", "confidence": "high"}, {"s": "lab:method/pruning", "p": "lab:hasLimitation", "o": "lab:limitation/index-overhead", "anchor": "#top", "confidence": "high"}, {"s": "lab:method/knowledge-distillation", "p": "lab:hasLimitation", "o": "lab:limitation/student-ceiling", "anchor": "#top", "confidence": "high"}, {"s": "lab:method/depthwise-separable", "p": "lab:hasLimitation", "o": "lab:limitation/separable-limit", "anchor": "#top", "confidence": "high"}, {"s": "lab:concept/deployment-budget", "p": "lab:hasLimitation", "o": "lab:limitation/hardware-dependence", "anchor": "#top", "confidence": "high"}, {"s": "lab:concept/model-size", "p": "lab:broader", "o": "lab:topic/deployment", "anchor": "#top", "confidence": "high"}, {"s": "lab:method/quantization", "p": "lab:broader", "o": "lab:topic/deployment", "anchor": "#top", "confidence": "high"}, {"s": "lab:method/pruning", "p": "lab:broader", "o": "lab:topic/sparse-representation", "anchor": "#top", "confidence": "high"}, {"s": "lab:method/retrain-after-pruning", "p": "lab:broader", "o": "lab:topic/transfer-learning", "anchor": "#top", "confidence": "high"}, {"s": "lab:method/huffman-coding", "p": "lab:broader", "o": "lab:topic/information-theory", "anchor": "#top", "confidence": "high"}, {"s": "lab:method/deep-compression", "p": "lab:broader", "o": "lab:topic/deployment", "anchor": "#top", "confidence": "high"}, {"s": "lab:method/knowledge-distillation", "p": "lab:broader", "o": "lab:topic/transfer-learning", "anchor": "#top", "confidence": "high"}, {"s": "lab:concept/temperature", "p": "lab:broader", "o": "lab:topic/activation-function", "anchor": "#top", "confidence": "high"}, {"s": "lab:method/depthwise-separable", "p": "lab:broader", "o": "lab:topic/convolution", "anchor": "#top", "confidence": "high"}, {"s": "lab:concept/deployment-budget", "p": "lab:broader", "o": "lab:topic/deployment", "anchor": "#top", "confidence": "high"}, {"s": "lab:concept/compression-robustness", "p": "lab:broader", "o": "lab:topic/ai-safety", "anchor": "#top", "confidence": "high"}, {"s": "lab:claim/dc-35x", "p": "lab:supports", "o": "lab:method/deep-compression", "anchor": "#top", "confidence": "high"}, {"s": "lab:claim/dc-35x", "p": "lab:assertedIn", "o": "lab:work/han2016deep", "anchor": "#export", "confidence": "high"}, {"s": "lab:claim/dc-5bit", "p": "lab:supports", "o": "lab:method/quantization", "anchor": "#top", "confidence": "high"}, {"s": "lab:claim/dc-5bit", "p": "lab:assertedIn", "o": "lab:work/han2016deep", "anchor": "#export", "confidence": "high"}, {"s": "lab:claim/int8-4x", "p": "lab:supports", "o": "lab:method/quantization", "anchor": "#top", "confidence": "high"}, {"s": "lab:claim/int8-4x", "p": "lab:assertedIn", "o": "lab:work/jacob2018quantization", "anchor": "#export", "confidence": "high"}, {"s": "lab:claim/distill-soft", "p": "lab:supports", "o": "lab:method/knowledge-distillation", "anchor": "#top", "confidence": "high"}, {"s": "lab:claim/distill-soft", "p": "lab:assertedIn", "o": "lab:work/hinton2015distilling", "anchor": "#export", "confidence": "high"}, {"s": "lab:claim/mobilenet-8-9x", "p": "lab:supports", "o": "lab:method/depthwise-separable", "anchor": "#top", "confidence": "high"}, {"s": "lab:claim/mobilenet-8-9x", "p": "lab:assertedIn", "o": "lab:work/howard2017mobilenets", "anchor": "#export", "confidence": "high"}, {"s": "lab:concept/model-size", "p": "lab:demonstratedBy", "o": "lab:simulation/size", "anchor": "#top", "confidence": "high"}, {"s": "lab:method/quantization", "p": "lab:demonstratedBy", "o": "lab:simulation/quant", "anchor": "#top", "confidence": "high"}, {"s": "lab:method/pruning", "p": "lab:demonstratedBy", "o": "lab:simulation/prune", "anchor": "#top", "confidence": "high"}, {"s": "lab:method/deep-compression", "p": "lab:demonstratedBy", "o": "lab:simulation/pipe", "anchor": "#top", "confidence": "high"}, {"s": "lab:method/knowledge-distillation", "p": "lab:demonstratedBy", "o": "lab:simulation/distill", "anchor": "#top", "confidence": "high"}, {"s": "lab:method/depthwise-separable", "p": "lab:demonstratedBy", "o": "lab:simulation/conv", "anchor": "#top", "confidence": "high"}, {"s": "lab:concept/deployment-budget", "p": "lab:demonstratedBy", "o": "lab:simulation/budget", "anchor": "#top", "confidence": "high"}, {"s": "lab:concept/compression-robustness", "p": "lab:demonstratedBy", "o": "lab:simulation/robust", "anchor": "#top", "confidence": "high"}, {"s": "lab:method/retrain-after-pruning", "p": "lab:demonstratedBy", "o": "lab:simulation/duel", "anchor": "#top", "confidence": "high"}, {"s": "lab:method/quantization", "p": "lab:broader", "o": "lab:topic/audio-signal", "anchor": "#s2", "confidence": "high", "via": "rehang-2026-11-24"}], "topicLabels": {"lab:area/math": "수학 기초", "lab:topic/linear-algebra": "선형대수", "lab:topic/probability-statistics": "확률·통계", "lab:topic/calculus-optimization-math": "미적분과 최적화 수학", "lab:topic/information-theory": "정보 이론", "lab:area/ml-basics": "머신러닝 기초", "lab:topic/supervised-learning": "지도 학습", "lab:topic/unsupervised-learning": "비지도 학습 개념", "lab:topic/generalization": "일반화·과적합", "lab:topic/bias-variance": "편향-분산 균형", "lab:topic/data-splitting": "훈련·검증·시험 분리", "lab:topic/feature-engineering": "특징 공학", "lab:topic/rule-vs-learning": "규칙 기반 vs 학습 기반", "lab:area/classical": "고전 모델", "lab:topic/linear-regression": "선형 회귀", "lab:topic/logistic-regression": "로지스틱 회귀", "lab:topic/svm": "서포트 벡터 머신", "lab:topic/knn": "k-최근접 이웃", "lab:topic/decision-tree": "결정 트리", "lab:topic/naive-bayes": "나이브 베이즈", "lab:area/ensemble": "앙상블", "lab:topic/bagging": "배깅", "lab:topic/random-forest": "랜덤 포레스트", "lab:topic/boosting": "부스팅", "lab:topic/stacking": "스태킹", "lab:area/nn-basics": "신경망 기초", "lab:topic/weights-and-biases": "가중치와 편향", "lab:topic/perceptron": "퍼셉트론", "lab:topic/mlp": "다층 퍼셉트론", "lab:topic/activation-function": "활성화 함수", "lab:topic/loss-function": "손실 함수", "lab:topic/backpropagation": "역전파", "lab:topic/universal-approximation": "보편 근사 정리", "lab:area/optimization": "최적화", "lab:topic/gradient-descent": "경사하강법", "lab:topic/sgd-minibatch": "확률적 경사하강·미니배치", "lab:topic/momentum-adam": "모멘텀·Adam", "lab:topic/learning-rate-schedule": "학습률 조정", "lab:area/regularization": "정규화·일반화 기법", "lab:topic/weight-decay": "가중치 감쇠(L2)", "lab:topic/dropout": "드롭아웃", "lab:topic/early-stopping": "조기 종료", "lab:topic/normalization-layers": "정규화 층", "lab:topic/data-augmentation": "데이터 증강", "lab:area/vision": "합성곱·시각", "lab:topic/convolution": "합성곱·가중치 공유", "lab:topic/pooling": "풀링", "lab:topic/receptive-field": "수용 영역", "lab:topic/residual-connections": "잔차 연결", "lab:topic/object-detection": "객체 탐지", "lab:topic/segmentation": "분할", "lab:area/sequence": "시퀀스 모델", "lab:topic/rnn": "순환 신경망", "lab:topic/lstm-gru": "LSTM·GRU", "lab:topic/seq2seq": "시퀀스-투-시퀀스", "lab:topic/time-series": "시계열 예측", "lab:area/attention": "어텐션·트랜스포머", "lab:topic/attention-mechanism": "어텐션 메커니즘", "lab:topic/self-attention": "셀프 어텐션", "lab:topic/multi-head-attention": "멀티헤드 어텐션", "lab:topic/positional-encoding": "위치 인코딩", "lab:topic/transformer": "트랜스포머", "lab:area/language": "언어 모델·자연어 처리", "lab:topic/tokenization": "토큰화", "lab:topic/word-embedding": "단어 임베딩", "lab:topic/pretrained-lm": "사전학습 언어 모델", "lab:topic/transfer-learning": "전이 학습·파인튜닝", "lab:topic/lora": "LoRA·어댑터", "lab:topic/prompting": "프롬프팅", "lab:topic/rag": "검색 증강 생성", "lab:area/generative": "생성 모델", "lab:topic/autoencoder": "오토인코더", "lab:topic/vae": "변분 오토인코더", "lab:topic/gan": "적대적 생성 신경망", "lab:topic/diffusion": "확산 모델", "lab:topic/autoregressive-generation": "자기회귀 생성", "lab:area/representation": "표현 학습", "lab:topic/embedding-space": "임베딩 공간", "lab:topic/self-supervised": "자기지도 학습", "lab:topic/contrastive": "대조 학습", "lab:topic/sparse-representation": "희소 표현", "lab:topic/random-features": "무작위 특징", "lab:topic/multi-task-learning": "멀티태스크 학습", "lab:area/rl": "강화 학습", "lab:topic/mdp": "마르코프 결정 과정", "lab:topic/reward": "보상", "lab:topic/value-function": "가치 함수", "lab:topic/q-learning": "Q-러닝", "lab:topic/policy-gradient": "정책 경사", "lab:topic/exploration": "탐험과 활용", "lab:topic/reward-prediction-error": "보상 예측 오차", "lab:area/unsupervised": "비지도 기법", "lab:topic/clustering": "군집화", "lab:topic/pca": "주성분 분석", "lab:topic/tsne-umap": "t-SNE·UMAP", "lab:topic/density-estimation": "밀도 추정", "lab:topic/anomaly-detection": "이상 탐지", "lab:area/evaluation": "평가", "lab:topic/accuracy-metrics": "정확도·손실 지표", "lab:topic/precision-recall": "정밀도·재현율", "lab:topic/roc-auc": "ROC·AUC", "lab:topic/confusion-matrix": "혼동 행렬", "lab:topic/data-leakage": "데이터 누수", "lab:topic/ablation": "절제 실험", "lab:area/graph": "그래프 학습", "lab:topic/gnn": "그래프 신경망", "lab:topic/message-passing": "메시지 전달", "lab:topic/knowledge-graph": "지식 그래프", "lab:area/systems": "시스템·MLOps", "lab:topic/deployment": "배포", "lab:topic/distribution-shift": "분포 이동", "lab:topic/monitoring": "모니터링", "lab:topic/reproducibility": "재현성", "lab:area/responsible": "책임 있는 AI", "lab:topic/fairness": "공정성", "lab:topic/interpretability": "설명 가능성·해석", "lab:topic/ai-safety": "안전성", "lab:topic/privacy": "프라이버시", "lab:area/neuro": "신경과학과 AI", "lab:topic/biological-neuron": "생물 뉴런과 스파이크", "lab:topic/synaptic-plasticity": "시냅스 가소성", "lab:topic/connectome": "커넥톰", "lab:topic/sensory-processing": "감각 처리", "lab:topic/learning-memory-circuits": "학습·기억 회로", "lab:topic/circuit-methods": "신경 회로 실험 기법"}}</script>
@@ -1156,34 +1157,34 @@ details.crowd summary{cursor:pointer;color:var(--info);font-weight:700;font-size
  <div class="wrap">
   <h3 style="color:var(--text)">出典——シリーズ解説26編（このページが直接引用したもの：[11]・[24]〜[26]）</h3>
   <div class="tw"><table class="tb">
-   <thead><tr><th>#</th><th>文献</th><th>Where it's used</th></tr></thead>
+   <thead><tr><th>#</th><th>文献</th><th>Used in</th></tr></thead>
    <tbody>
-    <tr><td>[1]</td><td>Dosovitskiy, A. et al. (2021). An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale. ICLR 2021. <a href="https://arxiv.org/abs/2010.11929">arXiv:2010.11929</a></td><td>Chapter 1 hero · big picture · ③ · Chapter 2</td></tr>
-    <tr><td>[2]</td><td>Arnab, A. et al. (2021). ViViT: A Video Vision Transformer. ICCV 2021. <a href="https://arxiv.org/abs/2103.15691">arXiv:2103.15691</a></td><td>Chapter 1 ② · Chapter 2</td></tr>
+    <tr><td>[1]</td><td>Dosovitskiy, A. ほか (2021). An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale. ICLR 2021. <a href="https://arxiv.org/abs/2010.11929">arXiv:2010.11929</a></td><td>1章ヒーロー・大きな図・③ · 2章</td></tr>
+    <tr><td>[2]</td><td>Arnab, A. ほか (2021). ViViT: A Video Vision Transformer. ICCV 2021. <a href="https://arxiv.org/abs/2103.15691">arXiv:2103.15691</a></td><td>Chapter 1 ② · Chapter 2</td></tr>
     <tr><td>[3]</td><td>Sennrich, R., Haddow, B., Birch, A. (2016). Neural Machine Translation of Rare Words with Subword Units. ACL 2016. <a href="https://arxiv.org/abs/1508.07909">arXiv:1508.07909</a></td><td>Chapter 1 ② · Chapter 2</td></tr>
     <tr><td>[4]</td><td>Mikolov, T., Chen, K., Corrado, G., Dean, J. (2013). Efficient Estimation of Word Representations in Vector Space. <a href="https://arxiv.org/abs/1301.3781">arXiv:1301.3781</a></td><td>Chapter 1 ④ · Chapter 2</td></tr>
     <tr><td>[5]</td><td>Baevski, A., Zhou, H., Mohamed, A., Auli, M. (2020). wav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations. NeurIPS 2020. <a href="https://arxiv.org/abs/2006.11477">arXiv:2006.11477</a></td><td>Chapter 1 ② · Chapter 3</td></tr>
     <tr><td>[6]</td><td>Gong, Y., Chung, Y.-A., Glass, J. (2021). AST: Audio Spectrogram Transformer. Interspeech 2021. <a href="https://arxiv.org/abs/2104.01778">arXiv:2104.01778</a></td><td>Chapter 1 ②·③ · Chapter 2</td></tr>
-    <tr><td>[7]</td><td>Radford, A. et al. (2021). Learning Transferable Visual Models From Natural Language Supervision (CLIP). ICML 2021. <a href="https://arxiv.org/abs/2103.00020">arXiv:2103.00020</a></td><td>Chapter 3</td></tr>
-    <tr><td>[8]</td><td>Schroff, F., Kalenichenko, D., Philbin, J. (2015). FaceNet: A Unified Embedding for Face Recognition and Clustering. CVPR 2015. <a href="https://arxiv.org/abs/1503.03832">arXiv:1503.03832</a></td><td>Chapter 1 hero · ③ · Chapter 3</td></tr>
+    <tr><td>[7]</td><td>Radford, A. ほか (2021). Learning Transferable Visual Models From Natural Language Supervision (CLIP). ICML 2021. <a href="https://arxiv.org/abs/2103.00020">arXiv:2103.00020</a></td><td>Chapter 3</td></tr>
+    <tr><td>[8]</td><td>Schroff, F., Kalenichenko, D., Philbin, J. (2015). FaceNet: A Unified Embedding for Face Recognition and Clustering. CVPR 2015. <a href="https://arxiv.org/abs/1503.03832">arXiv:1503.03832</a></td><td>1章ヒーロー・③ · 3章</td></tr>
     <tr><td>[9]</td><td>Chen, T., Kornblith, S., Norouzi, M., Hinton, G. (2020). A Simple Framework for Contrastive Learning of Visual Representations (SimCLR). ICML 2020. <a href="https://arxiv.org/abs/2002.05709">arXiv:2002.05709</a></td><td>Chapter 3</td></tr>
-    <tr><td>[10]</td><td>Snyder, D. et al. (2018). X-Vectors: Robust DNN Embeddings for Speaker Recognition. ICASSP 2018. <a href="https://danielpovey.com/files/2018_icassp_xvectors.pdf">author-released PDF</a></td><td>Chapter 3</td></tr>
+    <tr><td>[10]</td><td>Snyder, D. ほか (2018). X-Vectors: Robust DNN Embeddings for Speaker Recognition. ICASSP 2018. <a href="https://danielpovey.com/files/2018_icassp_xvectors.pdf">著者公開PDF</a></td><td>Chapter 3</td></tr>
     <tr><td>[11]</td><td>Han, S., Mao, H., Dally, W. J. (2016). Deep Compression: Compressing Deep Neural Networks with Pruning, Trained Quantization and Huffman Coding. ICLR 2016. <a href="https://arxiv.org/abs/1510.00149">arXiv:1510.00149</a></td><td>Chapter 1 ⑤ · Chapter 5</td></tr>
-    <tr><td>[12]</td><td>Li, M. et al. (2023). TrOCR: Transformer-based Optical Character Recognition with Pre-trained Models. AAAI 2023. <a href="https://arxiv.org/abs/2109.10282">arXiv:2109.10282</a></td><td>Chapter 3</td></tr>
+    <tr><td>[12]</td><td>Li, M. ほか (2023). TrOCR: Transformer-based Optical Character Recognition with Pre-trained Models. AAAI 2023. <a href="https://arxiv.org/abs/2109.10282">arXiv:2109.10282</a></td><td>Chapter 3</td></tr>
     <tr><td>[13]</td><td>Reimers, N., Gurevych, I. (2019). Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks. EMNLP 2019. <a href="https://arxiv.org/abs/1908.10084">arXiv:1908.10084</a></td><td>Chapter 3</td></tr>
-    <tr><td>[14]</td><td>Cao, Z., Simon, T., Wei, S.-E., Sheikh, Y. (2017). Realtime Multi-Person 2D Pose Estimation using Part Affinity Fields. CVPR 2017. <a href="https://arxiv.org/abs/1611.08050">arXiv:1611.08050</a> (extended OpenPose version <a href="https://arxiv.org/abs/1812.08008">arXiv:1812.08008</a>)</td><td>Chapter 3</td></tr>
+    <tr><td>[14]</td><td>Cao, Z., Simon, T., Wei, S.-E., Sheikh, Y. (2017). Realtime Multi-Person 2D Pose Estimation using Part Affinity Fields. CVPR 2017. <a href="https://arxiv.org/abs/1611.08050">arXiv:1611.08050</a>（OpenPose拡張版 <a href="https://arxiv.org/abs/1812.08008">arXiv:1812.08008</a>）</td><td>Chapter 3</td></tr>
     <tr><td>[15]</td><td>Carreira, J., Zisserman, A. (2017). Quo Vadis, Action Recognition? A New Model and the Kinetics Dataset. CVPR 2017. <a href="https://arxiv.org/abs/1705.07750">arXiv:1705.07750</a></td><td>Chapter 3</td></tr>
     <tr><td>[16]</td><td>Hendrycks, D., Dietterich, T. (2019). Benchmarking Neural Network Robustness to Common Corruptions and Perturbations. ICLR 2019. <a href="https://arxiv.org/abs/1903.12261">arXiv:1903.12261</a></td><td>Chapter 4</td></tr>
-    <tr><td>[17]</td><td>Koh, P. W. et al. (2021). WILDS: A Benchmark of in-the-Wild Distribution Shifts. ICML 2021. <a href="https://arxiv.org/abs/2012.07421">arXiv:2012.07421</a></td><td>Chapter 4</td></tr>
+    <tr><td>[17]</td><td>Koh, P. W. ほか (2021). WILDS: A Benchmark of in-the-Wild Distribution Shifts. ICML 2021. <a href="https://arxiv.org/abs/2012.07421">arXiv:2012.07421</a></td><td>Chapter 4</td></tr>
     <tr><td>[18]</td><td>Goodfellow, I. J., Shlens, J., Szegedy, C. (2015). Explaining and Harnessing Adversarial Examples. ICLR 2015. <a href="https://arxiv.org/abs/1412.6572">arXiv:1412.6572</a></td><td>Chapter 4</td></tr>
     <tr><td>[19]</td><td>Carlini, N., Wagner, D. (2018). Audio Adversarial Examples: Targeted Attacks on Speech-to-Text. IEEE S&amp;P Workshops 2018. <a href="https://arxiv.org/abs/1801.01944">arXiv:1801.01944</a></td><td>Chapter 4</td></tr>
     <tr><td>[20]</td><td>Jin, D., Jin, Z., Zhou, J. T., Szolovits, P. (2020). Is BERT Really Robust? A Strong Baseline for Natural Language Attack on Text Classification and Entailment (TextFooler). AAAI 2020. <a href="https://arxiv.org/abs/1907.11932">arXiv:1907.11932</a></td><td>Chapter 4</td></tr>
-    <tr><td>[21]</td><td>Greshake, K. et al. (2023). Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection. AISec 2023. <a href="https://arxiv.org/abs/2302.12173">arXiv:2302.12173</a></td><td>Chapter 4</td></tr>
-    <tr><td>[22]</td><td>Rössler, A. et al. (2019). FaceForensics++: Learning to Detect Manipulated Facial Images. ICCV 2019. <a href="https://arxiv.org/abs/1901.08971">arXiv:1901.08971</a></td><td>Chapter 4</td></tr>
-    <tr><td>[23]</td><td>Madry, A. et al. (2018). Towards Deep Learning Models Resistant to Adversarial Attacks. ICLR 2018. <a href="https://arxiv.org/abs/1706.06083">arXiv:1706.06083</a></td><td>Chapter 4</td></tr>
-    <tr><td>[24]</td><td>Jacob, B. et al. (2018). Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference. CVPR 2018. <a href="https://arxiv.org/abs/1712.05877">arXiv:1712.05877</a></td><td>Chapter 5</td></tr>
+    <tr><td>[21]</td><td>Greshake, K. ほか (2023). Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection. AISec 2023. <a href="https://arxiv.org/abs/2302.12173">arXiv:2302.12173</a></td><td>Chapter 4</td></tr>
+    <tr><td>[22]</td><td>Rössler, A. ほか (2019). FaceForensics++: Learning to Detect Manipulated Facial Images. ICCV 2019. <a href="https://arxiv.org/abs/1901.08971">arXiv:1901.08971</a></td><td>Chapter 4</td></tr>
+    <tr><td>[23]</td><td>Madry, A. ほか (2018). Towards Deep Learning Models Resistant to Adversarial Attacks. ICLR 2018. <a href="https://arxiv.org/abs/1706.06083">arXiv:1706.06083</a></td><td>Chapter 4</td></tr>
+    <tr><td>[24]</td><td>Jacob, B. ほか (2018). Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference. CVPR 2018. <a href="https://arxiv.org/abs/1712.05877">arXiv:1712.05877</a></td><td>Chapter 5</td></tr>
     <tr><td>[25]</td><td>Hinton, G., Vinyals, O., Dean, J. (2015). Distilling the Knowledge in a Neural Network. NIPS 2014 Deep Learning Workshop. <a href="https://arxiv.org/abs/1503.02531">arXiv:1503.02531</a></td><td>Chapter 5</td></tr>
-    <tr><td>[26]</td><td>Howard, A. G. et al. (2017). MobileNets: Efficient Convolutional Neural Networks for Mobile Vision Applications. <a href="https://arxiv.org/abs/1704.04861">arXiv:1704.04861</a></td><td>Chapter 5</td></tr>
+    <tr><td>[26]</td><td>Howard, A. G. ほか (2017). MobileNets: Efficient Convolutional Neural Networks for Mobile Vision Applications. <a href="https://arxiv.org/abs/1704.04861">arXiv:1704.04861</a></td><td>Chapter 5</td></tr>
    </tbody>
   </table></div>
   <h3 style="color:var(--text)">例示値・説明用モデルであること</h3>
@@ -1195,7 +1196,7 @@ details.crowd summary{cursor:pointer;color:var(--info);font-weight:700;font-size
     <li>「240MB→6.9MB、552MB→11.3MB、接続あたり32→5ビット」（Deep Compression）、「8ビット整数、メモリ約4分の1」（整数量子化）、「3×3で計算量8〜9倍節約」（MobileNets）だけを文献から取りました。</li>
   </ul>
   <p>キャラクター絵：研究室のキャラクターパック（adminmrobo/fruitfly-lab-expressions）。キャラクターの名前・設定・絵の著作権は安相善（アン・サンソン）にあり、許可なく使用できません。</p>
-  <p class="byline">Written by Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · M-Robo Inc. CEO · 2026-11-21</p>
+  <p class="byline">Written by Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · 代表, 株式会社M-Robo · 2026-11-21</p>
   <p>このページは教育用の解説です。前へ：<a href="04_noise_and_attacks.html">4章 発展</a>・次へ：<a href="06_hands_on.html">6章 体験</a>・<a href="index.html">シリーズ目次</a></p>
  </div>
 </footer>
